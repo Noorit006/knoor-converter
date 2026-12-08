@@ -5,6 +5,13 @@ const CORE_JS = new URL('vendor/core/ffmpeg-core.js', import.meta.url).href;
 // 32 MB engine comes from jsDelivr's free global CDN (Cloudflare Pages allows 25 MB per file)
 const CORE_WASM = 'https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.10/dist/esm/ffmpeg-core.wasm';
 const WASM_SIZE = 32232419;
+// interface language follows the page (<html lang="ar"> on /ar/ pages)
+const AR = document.documentElement.lang === 'ar';
+const T = (en, ar) => AR ? ar : en;
+const LABEL_AR = { 'Plays everywhere': 'يعمل في كل مكان', 'Web / Chrome': 'الويب / Chrome', 'Old players / TV': 'المشغلات القديمة / التلفاز',
+  'iTunes video': 'فيديو iTunes', 'Flash video': 'فيديو Flash', 'Basic phones': 'الهواتف البسيطة', 'MPEG-TS stream': 'بث MPEG-TS',
+  'Most common': 'الأكثر انتشاراً', 'Uncompressed': 'بدون ضغط', 'Lossless': 'بدون فقدان', 'Raw AAC': 'AAC خام',
+  'Small, clear': 'صغير وواضح', 'Animated, no sound': 'متحركة، بدون صوت', 'Animated WebP': 'WebP متحركة' };
 
 // ---------- format catalog ----------
 const Q = {
@@ -70,14 +77,14 @@ function renderFormats() {
   for (const f of FORMATS.filter(f => f.kind === state.kind)) {
     const b = document.createElement('button');
     b.className = 'fmt' + (f.id === state.fmt ? ' active' : '');
-    b.innerHTML = `<b>${f.id.toUpperCase()}</b><small>${f.label}</small>`;
+    b.innerHTML = `<b>${f.id.toUpperCase()}</b><small>${AR ? (LABEL_AR[f.label] || f.label) : f.label}</small>`;
     b.onclick = () => { state.fmt = f.id; renderFormats(); save(); };
     box.appendChild(b);
   }
   $('#resOpt').style.display = state.kind === 'audio' ? 'none' : '';
   $('#muteOpt').style.display = state.kind === 'video' ? '' : 'none';
   const res = $('#res');
-  res.options[0].textContent = state.kind === 'gif' ? 'Auto (480 wide)' : 'Same as original';
+  res.options[0].textContent = state.kind === 'gif' ? T('Auto (480 wide)', 'تلقائي (عرض 480)') : T('Same as original', 'نفس الأصل');
   updateConvertBtn();
 }
 document.querySelectorAll('.tab').forEach(t => t.onclick = () => {
@@ -109,6 +116,8 @@ function restore() {
   if (d.presetQuality && Q[d.presetQuality]) state.quality = d.presetQuality;
   if (d.presetRes != null) $('#res').value = d.presetRes;
   if (d.presetFast != null) $('#fast').checked = d.presetFast === '1';
+  if (d.presetMute === '1') { $('#mute').checked = true; document.querySelector('details.adv').open = true; }
+  if (d.presetTrim === '1') document.querySelector('details.adv').open = true;
   document.querySelectorAll('.tab').forEach(x => x.classList.toggle('active', x.dataset.kind === state.kind));
   document.querySelectorAll('#quality button').forEach(x => x.classList.toggle('active', x.dataset.q === state.quality));
 }
@@ -168,15 +177,15 @@ function renderJob(job) {
     else if (job.info.acodec) meta.push(job.info.acodec);
   }
   const st = {
-    waiting: 'Waiting', reading: 'Reading file…', working: `Converting… ${Math.round(job.pct * 100)}%`,
-    done: `Done → ${job.out ? fmtSize(job.out.size) : ''}`, error: 'Failed: ' + (job.error || ''), canceled: 'Stopped',
+    waiting: T('Waiting', 'في الانتظار'), reading: T('Reading file…', 'جارٍ قراءة الملف…'), working: T('Converting… ', 'جارٍ التحويل… ') + Math.round(job.pct * 100) + '%',
+    done: T('Done → ', 'تم ← ') + (job.out ? fmtSize(job.out.size) : ''), error: T('Failed: ', 'فشل: ') + (job.error || ''), canceled: T('Stopped', 'متوقف'),
   }[job.status];
   const eta = job.status === 'working' && job.eta ? ` · about ${fmtTime(job.eta)} left` : '';
   const target = job.target ? ' → ' + job.target.toUpperCase() : '';
   let actions = '';
   if (job.status === 'done' && job.out) {
-    actions = `<a class="btn primary small" href="${job.out.url}" download="${esc(job.out.name)}">Download</a>`;
-    if (canShare(job.out)) actions += `<button class="btn ghost small" data-share="${job.id}">Share</button>`;
+    actions = `<a class="btn primary small" href="${job.out.url}" download="${esc(job.out.name)}">${T('Download', 'تنزيل')}</a>`;
+    if (canShare(job.out)) actions += `<button class="btn ghost small" data-share="${job.id}">${T('Share', 'مشاركة')}</button>`;
   }
   li.innerHTML = `
     <div class="job-top">
@@ -185,7 +194,7 @@ function renderJob(job) {
         <div class="job-name" title="${esc(job.file.name)}">${esc(job.file.name)}</div>
         <div class="job-meta">${meta.join(' · ')}${target}</div>
       </div>
-      ${job.status === 'working' || job.status === 'reading' ? '' : `<button class="job-x" data-rm="${job.id}" aria-label="Remove">×</button>`}
+      ${job.status === 'working' || job.status === 'reading' ? '' : `<button class="job-x" data-rm="${job.id}" aria-label="${T('Remove', 'إزالة')}">×</button>`}
     </div>
     <div class="prog"><i style="width:${(job.status === 'done' || job.status === 'error' ? 1 : job.pct) * 100}%"></i></div>
     <div class="job-status"><span class="st">${esc(st)}${eta}</span><span class="job-actions">${actions}</span></div>`;
@@ -220,7 +229,8 @@ function updateConvertBtn() {
   const n = jobs.filter(j => j.status === 'waiting' || j.status === 'canceled' || j.status === 'error').length;
   const b = $('#convertBtn');
   b.disabled = state.running || n === 0;
-  b.textContent = state.running ? 'Converting…' : n > 1 ? `Convert ${n} files to ${state.fmt.toUpperCase()}` : `Convert to ${state.fmt.toUpperCase()}`;
+  const up = state.fmt.toUpperCase();
+  b.textContent = state.running ? T('Converting…', 'جارٍ التحويل…') : n > 1 ? T(`Convert ${n} files to ${up}`, `حوّل ${n} ملفات إلى ${up}`) : T(`Convert to ${up}`, `حوّل إلى ${up}`);
   $('#cancelBtn').hidden = !state.running;
 }
 
@@ -230,7 +240,7 @@ function setEngine(text, cls = '') { const e = $('#engine'); e.textContent = tex
 async function fetchWasm() {
   if (wasmBlobURL) return wasmBlobURL;
   const r = await fetch(CORE_WASM);
-  if (!r.ok) throw new Error('Could not download engine (' + r.status + ')');
+  if (!r.ok) throw new Error(T('Could not download engine (', 'تعذّر تنزيل المحرك (') + r.status + ')');
   const total = +r.headers.get('content-length') || WASM_SIZE;
   const reader = r.body.getReader();
   const parts = []; let got = 0;
@@ -238,7 +248,7 @@ async function fetchWasm() {
     const { done, value } = await reader.read();
     if (done) break;
     parts.push(value); got += value.length;
-    setEngine(`Engine: loading ${Math.min(99, Math.round(got / total * 100))}%`, 'busy');
+    setEngine(T('Engine: loading ', 'المحرك: جارٍ التحميل ') + Math.min(99, Math.round(got / total * 100)) + '%', 'busy');
   }
   wasmBlobURL = URL.createObjectURL(new Blob(parts, { type: 'application/wasm' }));
   return wasmBlobURL;
@@ -247,18 +257,18 @@ async function fetchWasm() {
 function loadEngine() {
   if (loadPromise) return loadPromise;
   loadPromise = (async () => {
-    setEngine('Engine: loading…', 'busy');
+    setEngine(T('Engine: loading…', 'المحرك: جارٍ التحميل…'), 'busy');
     const wasmURL = await fetchWasm();
     ffmpeg = new FFmpeg();
     ffmpeg.on('log', ({ message }) => { if (logSink) logSink(message); });
     await ffmpeg.load({ coreURL: CORE_JS, wasmURL });
-    setEngine('Engine: ready', 'ready');
+    setEngine(T('Engine: ready', 'المحرك: جاهز'), 'ready');
     return ffmpeg;
   })().catch(err => {
     loadPromise = null;
-    setEngine('Engine: failed', '');
+    setEngine(T('Engine: failed', 'المحرك: فشل'), '');
     console.error(err);
-    alert('The converter engine could not load. Check your internet connection and reload the page.\n\n' + (err.message || err));
+    alert(T('The converter engine could not load. Check your internet connection and reload the page.', 'تعذّر تحميل محرك التحويل. تحقق من اتصال الإنترنت وأعد تحميل الصفحة.') + '\n\n' + (err.message || err));
     throw err;
   });
   return loadPromise;
@@ -315,11 +325,11 @@ function buildArgs(job, input, output, o) {
   let filters = [];
 
   if (f.kind === 'audio') {
-    if (!info.acodec) throw new Error('This file has no sound to extract');
+    if (!info.acodec) throw new Error(T('This file has no sound to extract', 'لا يحتوي هذا الملف على صوت'));
     args.push('-map', '0:a:0', '-vn', '-sn', '-dn');
     args.push(...(o.fast && copyOK(f.copyA, info.acodec) ? ['-c:a', 'copy'] : f.a(q)));
   } else if (f.kind === 'gif') {
-    if (!info.vcodec) throw new Error('This file has no video');
+    if (!info.vcodec) throw new Error(T('This file has no video', 'لا يحتوي هذا الملف على فيديو'));
     const w = o.res ? `-2:${o.res}` : `'min(480,iw)':-2`;
     const fps = f.id === 'gif' ? 12 : 15;
     if (f.id === 'gif') {
@@ -329,7 +339,7 @@ function buildArgs(job, input, output, o) {
     }
     args.push('-an');
   } else {
-    if (!info.vcodec) throw new Error('This file has no video. Choose an audio format instead.');
+    if (!info.vcodec) throw new Error(T('This file has no video. Choose an audio format instead.', 'لا يحتوي هذا الملف على فيديو. اختر صيغة صوت بدلاً من ذلك.'));
     let h = o.res;
     if (f.maxH && (!h || h > f.maxH) && info.height > f.maxH) h = f.maxH;
     const scaling = h && info.height && h < info.height;
@@ -386,7 +396,7 @@ async function convertJob(job, o) {
   try {
     const probe = await run(['-hide_banner', '-i', input]);
     job.info = parseInfo(probe.log);
-    if (!job.info.vcodec && !job.info.acodec) throw new Error('Not a video or audio file, or the format is not supported');
+    if (!job.info.vcodec && !job.info.acodec) throw new Error(T('Not a video or audio file, or the format is not supported', 'ليس ملف فيديو أو صوت، أو أن الصيغة غير مدعومة'));
     renderJob(job);
 
     const start = o.start || 0;
@@ -411,10 +421,10 @@ async function convertJob(job, o) {
       if (/error|invalid|not supported|could not|unable/i.test(line) && !/^\s*Stream/.test(line)) lastErr = line.trim();
     });
     if (state.cancel) throw new Error('canceled');
-    if (res.code !== 0) throw new Error(lastErr || 'Conversion failed (code ' + res.code + ')');
+    if (res.code !== 0) throw new Error(lastErr || T('Conversion failed (code ', 'فشل التحويل (الرمز ') + res.code + ')');
 
     const data = await ffmpeg.readFile(output);
-    if (!data || !data.length) throw new Error('Output is empty');
+    if (!data || !data.length) throw new Error(T('Output is empty', 'الملف الناتج فارغ'));
     const base = job.file.name.replace(/\.[^.]+$/, '') || 'video';
     const name = base + (ext === f.id ? '-converted' : '') + '.' + f.id;
     const outFile = new File([data], name, { type: f.mime });
@@ -430,8 +440,8 @@ async function convertJob(job, o) {
 
 $('#convertBtn').onclick = async () => {
   const start = parseTime($('#tStart').value), end = parseTime($('#tEnd').value);
-  if (Number.isNaN(start) || Number.isNaN(end)) return alert('Start and end must look like 1:30 or 90');
-  if (start != null && end != null && end <= start) return alert('End must be after start');
+  if (Number.isNaN(start) || Number.isNaN(end)) return alert(T('Start and end must look like 1:30 or 90', 'يجب أن تكون البداية والنهاية مثل 1:30 أو 90'));
+  if (start != null && end != null && end <= start) return alert(T('End must be after start', 'يجب أن تكون النهاية بعد البداية'));
   const o = { fmt: fmtOf(state.fmt), quality: state.quality, res: +$('#res').value || 0, mute: $('#mute').checked, fast: $('#fast').checked, start: start || 0, end: end || 0 };
 
   state.running = true; state.cancel = false; updateConvertBtn();

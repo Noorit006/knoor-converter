@@ -3,7 +3,9 @@
 Run:  py src/build.py        (from the converter folder, or anywhere)
 Edit BASE_URL after buying the domain and ADSENSE_CLIENT after AdSense approval, then run again.
 """
-import html, json, datetime, pathlib, shutil
+import html, json, datetime, pathlib, shutil, sys
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from i18n import UI, F_AR, GENERIC_FAQ_AR, HOME_AR, PAGES_AR
 
 # ---------------- settings ----------------
 BASE_URL = "https://converter.knoortools.com/"   # final address of the site, ending in /
@@ -37,6 +39,9 @@ F = {
     "flac": ("FLAC", "FLAC is lossless audio: the same quality as a CD at about half the size. Many phones, cars and simple players do not support it."),
     "gif": ("GIF", "GIF is the classic animated image. It plays everywhere without a player, on websites, chats and emails, but it has no sound."),
     "webp": ("WebP", "Animated WebP is a modern replacement for GIF: smaller files and better colours, supported by all current browsers."),
+    "ogg": ("OGG", "OGG is an open audio format, usually with Vorbis or Opus sound. Games, Android apps and Linux use it, but many cars, iPhones and simple players cannot play it."),
+    "opus": ("OPUS", "Opus is a modern audio codec that sounds clear at very small sizes. WhatsApp, Telegram and Discord use it for voice notes, but many players and cars do not support it."),
+    "hevc": ("HEVC", "HEVC (H.265) is a newer video codec that makes files about half the size of H.264. iPhones and many cameras record in it, but older PCs, TVs and editors often cannot play it."),
 }
 
 # slug, from, to, target format, h1, title, description, lead, page-specific FAQs, preset extras
@@ -191,7 +196,7 @@ PAGES = [
      "Make large videos small enough for WhatsApp, email or uploading. Lower the resolution and quality and get an MP4 that is a fraction of the size.",
      [("How small will my video get?", "With 720p and Small file quality, a phone video often shrinks to 10 to 30 percent of its size. Try 480p for even smaller files."),
       ("Will it fit WhatsApp's limit?", "For long videos choose 480p and Small file. You can also cut the video to the part you need with the start and end times.")],
-     {"quality": "small", "res": "720", "fast": "0"}),
+     {"quality": "small", "res": "720", "fast": "0", "how": "How to compress a video"}),
     ("audio-converter", "audio", "mp3", "mp3", "Audio Converter",
      "Audio Converter - MP3, WAV, M4A, FLAC, OGG Free",
      "Free audio converter: convert between MP3, WAV, M4A, AAC, FLAC, OGG, OPUS and WMA. Batch conversion, no upload.",
@@ -204,6 +209,99 @@ PAGES = [
      "Convert any video into MP4, the format that plays on every phone, computer, TV and website.",
      [("Which videos can I convert to MP4?", "MKV, MOV, AVI, WebM, WMV, FLV, 3GP, MPG, TS, M4V, OGV and more."),
       ("Can I change the resolution?", "Yes. Choose from 4K down to 240p in Resolution.")]),
+    # ---- long-tail pages (added 2026-12-08) ----
+    ("compress-video-for-whatsapp", "video", "mp4", "mp4", "Compress Video for WhatsApp",
+     "Compress Video for WhatsApp - Send Big Videos Free",
+     "Make a video small enough to send on WhatsApp, in good quality. Free, works on your phone, and the video is never uploaded.",
+     "WhatsApp says your video is too big? Shrink it here in a few taps, then share it straight to your chat. The video stays on your phone.",
+     [("What is WhatsApp's video size limit?", "WhatsApp limits normal video messages to a few minutes and a size that depends on the app version. A 480p MP4 at Small file quality is usually well under the limit, even for longer clips."),
+      ("Can I send it as a document instead?", "Yes. Sending as a document allows much bigger files, but the person has to download it. Compressing first is faster for both of you.")],
+     {"quality": "small", "res": "480", "fast": "0", "how": "How to compress a video for WhatsApp"}),
+    ("compress-video-for-email", "video", "mp4", "mp4", "Compress Video for Email",
+     "Compress Video for Email - Fit Gmail and Outlook Limits",
+     "Shrink a video so it fits as an email attachment in Gmail, Outlook or Yahoo. Free and private, nothing is uploaded.",
+     "Most email services only accept attachments of about 20 to 25 MB. Make your video small enough to attach in one step.",
+     [("What size should I aim for?", "Gmail and Yahoo allow 25 MB and Outlook 20 MB in total per email. Aim for under 18 MB to be safe."),
+      ("My video is still too big.", "Choose 360p, or keep only the part you need with the start and end times in More options.")],
+     {"quality": "small", "res": "360", "fast": "0", "how": "How to compress a video for email"}),
+    ("iphone-video-to-mp4", "mov", "mp4", "mp4", "iPhone Video to MP4",
+     "iPhone Video to MP4 - Convert HEVC and MOV Free",
+     "Convert iPhone videos (MOV, HEVC) to MP4 that plays on Windows, Android and every website. Free, no upload.",
+     "iPhone videos are saved as MOV with HEVC, which many PCs and Android phones cannot play. Turn them into a normal MP4 that works everywhere.",
+     [("Why won't my iPhone video play on Windows?", "Since iOS 11 iPhones record in HEVC (H.265). Windows needs a paid extension to play it. Converting to MP4 with H.264 removes the problem."),
+      ("Can I stop my iPhone from using HEVC?", "Yes: Settings, Camera, Formats, Most Compatible. New videos are then saved as H.264.")],
+     {"fast": "0", "how": "How to convert an iPhone video to MP4"}),
+    ("screen-recording-to-mp4", "webm", "mp4", "mp4", "Screen Recording to MP4",
+     "Screen Recording to MP4 - Convert WebM Recordings Free",
+     "Convert screen recordings from browsers, OBS, Loom and phones to MP4. Sharp text, small files, no upload.",
+     "Turn screen recordings into MP4 that plays in PowerPoint, on iPhone and in every editor, with text kept sharp.",
+     [("Which recordings can I convert?", "WebM from Chrome and screen-recorder extensions, MKV from OBS, and MOV from Mac and iPhone screen recordings."),
+      ("How do I keep text readable?", "Leave Resolution on Same as original and choose High quality.")],
+     {"fast": "0", "how": "How to convert a screen recording to MP4"}),
+    ("hevc-to-mp4", "hevc", "mp4", "mp4", "HEVC to MP4 (H.265 to H.264)",
+     "HEVC to MP4 Converter - H.265 to H.264 Free",
+     "Convert HEVC / H.265 videos to MP4 with H.264 so they play on any device and editor. Free, private, no upload.",
+     "Convert H.265 (HEVC) videos into H.264 MP4, the most compatible video there is, for older PCs, TVs and editing apps.",
+     [("What is the difference between H.265 and H.264?", "H.265 makes files about half the size at the same quality, but many devices cannot play it. H.264 is a little bigger and plays everywhere."),
+      ("Will the file get bigger?", "Usually somewhat. Pick Medium or Small file quality to keep it close to the original size.")],
+     {"fast": "0", "how": "How to convert HEVC to H.264 MP4"}),
+    ("mov-to-mp3", "mov", "mp3", "mp3", "MOV to MP3 Converter",
+     "MOV to MP3 Converter - Extract Audio from iPhone Video",
+     "Extract the sound from MOV and iPhone videos as MP3. Free, fast and private, works on phone and PC.",
+     "Save the audio of an iPhone or Mac MOV video as an MP3 you can play in any music app.",
+     [("Does it work with iPhone videos?", "Yes. iPhone videos are MOV files; choose them from Photos or Files and convert."),
+      ("Can I keep only part of the audio?", "Yes. Set a start and end time in More options.")]),
+    ("avi-to-mp3", "avi", "mp3", "mp3", "AVI to MP3 Converter",
+     "AVI to MP3 Converter - Free, No Upload",
+     "Extract audio from AVI videos as MP3 for free. Works offline in your browser, nothing is uploaded.",
+     "Pull the soundtrack, music or speech out of an AVI video and save it as MP3.",
+     [("Is the audio re-encoded?", "If the AVI already has MP3 sound and Fast mode is on, it is copied exactly. Other audio is converted to MP3."),
+      ("Can I convert several AVI files?", "Yes. Add them all and press Convert.")]),
+    ("whatsapp-audio-to-mp3", "opus", "mp3", "mp3", "WhatsApp Audio to MP3",
+     "WhatsApp Audio to MP3 - Convert Voice Notes (OPUS) Free",
+     "Convert WhatsApp voice notes (.opus, .ogg) to MP3 that plays anywhere. Free, private, nothing is uploaded.",
+     "WhatsApp voice notes are saved as OPUS files that many players and cars cannot open. Convert them to MP3 in seconds.",
+     [("Where do I find WhatsApp voice notes?", "On Android they are in WhatsApp/Media/WhatsApp Voice Notes. On iPhone, open the chat, hold the voice note, choose Forward then Share and save it to Files."),
+      ("Are my voice notes private?", "Yes. They are converted on your own phone and never uploaded anywhere.")]),
+    ("ogg-to-mp3", "ogg", "mp3", "mp3", "OGG to MP3 Converter",
+     "OGG to MP3 Converter - Free, Fast, Private",
+     "Convert OGG Vorbis and Opus audio to MP3 for free. Plays on every phone, car and player. No upload.",
+     "Change OGG audio from games, apps and recorders into MP3 that every device understands.",
+     [("Are OGG files with Opus supported?", "Yes. Both Vorbis and Opus OGG files convert to MP3."),
+      ("Which quality should I choose?", "High (192 kbps) for music, Medium (128 kbps) for speech.")]),
+    ("mp3-to-wav", "mp3", "wav", "wav", "MP3 to WAV Converter",
+     "MP3 to WAV Converter - Free, for Editing and CDs",
+     "Convert MP3 to WAV for audio editors, CD burning and old devices. Free and private, nothing uploaded.",
+     "Turn MP3 into uncompressed WAV for audio editors, CD burning software and devices that need WAV.",
+     [("Will WAV sound better than the MP3?", "No. Converting cannot restore detail the MP3 removed, but WAV avoids any further loss while you edit."),
+      ("Why is the WAV so much bigger?", "WAV is uncompressed: about 10 MB per minute of stereo sound.")]),
+    ("mp4-to-m4a", "mp4", "m4a", "m4a", "MP4 to M4A Converter",
+     "MP4 to M4A Converter - Extract AAC Audio Free",
+     "Extract the AAC audio from MP4 videos as M4A, often with no quality loss. Free, private, no upload.",
+     "Save the sound of an MP4 video as M4A, the audio format of iPhone and iTunes. Most MP4 files already contain AAC, so it is copied without loss.",
+     [("Why choose M4A over MP3?", "M4A (AAC) sounds better than MP3 at the same size, and when the MP4 already has AAC sound it is copied exactly, with no quality loss."),
+      ("Can I use M4A as an iPhone ringtone?", "Ringtones use the .m4r extension. Convert to M4A, rename the file to .m4r and keep it under 40 seconds.")]),
+    ("remove-audio-from-video", "video", "mp4", "mp4", "Remove Audio from Video",
+     "Remove Audio from Video - Mute Any Video Free",
+     "Remove the sound from any video for free. Mute background noise or music in seconds, no upload, no watermark.",
+     "Take the sound out of a video: background noise, music or voices. The picture is kept exactly as it is.",
+     [("Does muting reduce video quality?", "No. With Fast mode on, the picture is copied without re-encoding, so only the sound is removed."),
+      ("Can I keep the video format?", "Yes. Choose the same format as your video in the Video tab, for example MOV or MKV.")],
+     {"mute": "1", "how": "How to remove audio from a video"}),
+    ("cut-video", "video", "mp4", "mp4", "Cut Video Online",
+     "Cut Video Online - Trim Video Free, No Upload",
+     "Cut or trim a video online for free: keep only the part you need. Works on phone and computer, nothing is uploaded.",
+     "Keep only the part of a video you need. Set where it should start and end, and save the trimmed clip.",
+     [("How do I set the times?", "Write minutes and seconds like 1:30, or just seconds like 90. Leave End empty to keep everything until the end."),
+      ("Is the cut exact?", "For an exact cut turn Fast mode off. With Fast mode on, the cut is instant but may start a moment earlier, at the nearest key frame.")],
+     {"trim": "1", "how": "How to cut a video"}),
+    ("resize-video", "video", "mp4", "mp4", "Resize Video",
+     "Resize Video - Change Video Resolution Free (1080p, 720p, 480p)",
+     "Change video resolution online for free: 4K to 1080p, 1080p to 720p, 480p and more. Private, no upload.",
+     "Change a video's resolution, for example 4K to 1080p or 1080p to 720p, to save space or meet a site's limits.",
+     [("Which resolution should I choose?", "1080p for TVs and YouTube, 720p for phones and social media, 480p when the file must be very small."),
+      ("Can I make a video bigger?", "The converter only makes videos smaller. Enlarging cannot add detail and only makes the file bigger.")],
+     {"res": "720", "fast": "0", "how": "How to resize a video"}),
 ]
 
 GENERIC_FAQ = [
@@ -236,16 +334,16 @@ def ad(slot):
     return (f'<div class="ad"><ins class="adsbygoogle" style="display:block" data-ad-client="{ADSENSE_CLIENT}"{slot_attr} '
             f'data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle=window.adsbygoogle||[]).push({{}});</script></div>')
 
-def faq_html(items):
-    return '<section class="content faq"><h2>Questions</h2>' + "".join(
+def faq_html(items, lang="en"):
+    return '<section class="content faq"><h2>' + UI[lang]["questions"] + '</h2>' + "".join(
         f"<details><summary>{e(q)}</summary><p>{e(a)}</p></details>" for q, a in items) + "</section>"
 
 def faq_ld(items):
     return {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in items]}
 
-def app_ld(name, desc, url):
-    return {"@context": "https://schema.org", "@type": "WebApplication", "name": name, "url": url,
+def app_ld(name, desc, url, lang="en"):
+    return {"@context": "https://schema.org", "@type": "WebApplication", "name": name, "url": url, "inLanguage": lang,
             "description": desc, "applicationCategory": "MultimediaApplication", "operatingSystem": "Any",
             "browserRequirements": "Requires a modern browser with WebAssembly",
             "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
@@ -255,57 +353,85 @@ def crumbs_ld(items):
     return {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": i + 1, "name": n, "item": u} for i, (n, u) in enumerate(items)]}
 
-def page(path, *, title, desc, main, ld=(), body_attrs="", app=False):
-    """path '' = home, 'mkv-to-mp4' = /mkv-to-mp4/."""
+def url_of(path):
+    return BASE_URL + (path + "/" if path else "")
+
+def page(path, *, title, desc, main, ld=(), body_attrs="", app=False, lang="en", pair=None):
+    """path '' = home, 'mkv-to-mp4' = /mkv-to-mp4/, 'ar/mkv-to-mp4' = Arabic page.
+    pair = (english path, arabic path) when the page exists in both languages."""
+    t = UI[lang]
     depth = len([p for p in path.split("/") if p])
     root = "../" * depth if depth else "./"
-    canonical = BASE_URL + (path + "/" if path else "")
-    top_right = ('<span id="engine" class="pill" title="Conversion engine">Engine: idle</span>'
-                 '<button id="installBtn" class="btn ghost small" hidden>Install app</button>') if app else \
-                f'<a class="btn primary small" href="{root}">Open converter</a>'
+    home = root + ("ar/" if lang == "ar" else "")
+    canonical = url_of(path)
+    if pair:
+        en_p, ar_p = pair
+        hreflang = (f'<link rel="alternate" hreflang="en" href="{url_of(en_p)}">\n'
+                    f'<link rel="alternate" hreflang="ar" href="{url_of(ar_p)}">\n'
+                    f'<link rel="alternate" hreflang="x-default" href="{url_of(en_p)}">')
+        other = ar_p if lang == "en" else en_p
+        alt_url = root + (other + "/" if other else "")
+    else:
+        hreflang = ""
+        alt_url = root + ("ar/" if lang == "en" else "")
+    top_right = (f'<span id="engine" class="pill">{t["engine_idle"]}</span>'
+                 f'<button id="installBtn" class="btn ghost small" hidden>{t["install"]}</button>') if app else \
+                f'<a class="btn primary small" href="{home}">{t["open_conv"]}</a>'
     scripts = f'<script type="module" src="{root}app.js"></script>' if app else \
               f"<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('{root}sw.js').catch(()=>{{}})</script>"
     out = TEMPLATE
     for k, v in {
-        "title": e(title), "desc": e(desc), "canonical": canonical, "base": BASE_URL, "root": root,
+        "title": e(title), "desc": e(desc), "canonical": canonical, "base": BASE_URL,
+        "lang": lang, "dir": "rtl" if lang == "ar" else "ltr", "hreflang": hreflang, "alt_url": alt_url,
+        "locale": "ar_AR" if lang == "ar" else "en_US", "home": home,
+        "font_extra": "&family=Readex+Pro:wght@400;600;700" if lang == "ar" else "",
         "ads_head": ads_head(), "jsonld": "\n".join(jsonld(x) for x in ld), "body_attrs": body_attrs,
-        "top_right": top_right, "main": main.replace("{{root}}", root), "year": str(YEAR), "scripts": scripts,
+        "top_right": top_right, "main": main.replace("{{root}}", root).replace("{{home}}", home),
+        "year": str(YEAR), "scripts": scripts, "root": root,
     }.items():
         out = out.replace("{{" + k + "}}", v)
+    for k, v in t.items():
+        if isinstance(v, str):
+            out = out.replace("{{t:" + k + "}}", v)
     dest = OUT / path / "index.html" if path else OUT / "index.html"
     dest.parent.mkdir(parents=True, exist_ok=True)
     dest.write_text(out, encoding="utf-8")
     return canonical
 
-def app_block(h1, lead, drop_title="Drop videos here or <u>tap to choose</u>",
-              drop_sub="MP4, MKV, MOV, AVI, WebM, FLV, WMV, 3GP, MPG, TS, audio files and more"):
+def app_block(h1, lead, drop_title=None, lang="en"):
+    t = UI[lang]
     b = APP_BLOCK
-    for k, v in {"h1": e(h1), "lead": e(lead), "drop_title": drop_title, "drop_sub": e(drop_sub)}.items():
+    for k, v in {"h1": e(h1), "lead": e(lead), "drop_title": drop_title or t["drop"], "drop_sub": e(t["drop_sub"])}.items():
         b = b.replace("{{" + k + "}}", v)
+    for k, v in t.items():
+        if isinstance(v, str):
+            b = b.replace("{{t:" + k + "}}", v)
     return b
 
-def related(slug, src, dst, n=8):
+def h1_of(p, lang):
+    return PAGES_AR[p[0]][0] if lang == "ar" else p[4]
+
+def related(slug, src, dst, n=8, lang="en"):
     """Links to other converters, preferring the same source or target."""
     others = [p for p in PAGES if p[0] != slug]
     others.sort(key=lambda p: (not (p[1] == src or p[2] == dst), PAGES.index(p)))
-    return '<section class="content"><h2>More converters</h2><div class="links">' + "".join(
-        f'<a href="{{{{root}}}}{p[0]}/">{e(p[4])}</a>' for p in others[:n]) + "</div></section>"
+    return '<section class="content"><h2>' + UI[lang]["more_conv"] + '</h2><div class="links">' + "".join(
+        f'<a href="{{{{home}}}}{p[0]}/">{e(h1_of(p, lang))}</a>' for p in others[:n]) + "</div></section>"
 
-def steps(src_name, dst, heading=None):
+def steps(src_name, dst, heading=None, lang="en"):
+    t = UI[lang]
     dname = F[dst][0]
-    heading = heading or f"How to convert {src_name} to {dname}"
+    heading = heading or t["how"].format(src=src_name, dst=dname)
     return ('<section class="content"><h2>' + e(heading) + '</h2><ol class="steps">'
-            f'<li><b>Choose your file.</b> Tap the box above or drop your {e(src_name)} file onto it. You can add many files at once.</li>'
-            f'<li><b>Check the settings.</b> {e(dname)} is already selected. Change the quality or size if you like.</li>'
-            f'<li><b>Press Convert.</b> The file is converted on your device, so even large files never wait for an upload.</li>'
-            f'<li><b>Download or share.</b> Save the {e(dname)} file, or share it straight to WhatsApp and other apps on your phone.</li>'
-            '</ol></section>')
+            + "".join("<li>" + st.format(src=e(src_name), dst=e(dname)) + "</li>" for st in t["steps"])
+            + '</ol></section>')
 
-def about_formats(src, dst):
+def about_formats(src, dst, lang="en"):
     parts = []
     for k in (src, dst):
         if k in F:
-            parts.append(f"<div><h3>What is {e(F[k][0])}?</h3><p>{e(F[k][1])}</p></div>")
+            text = F_AR[k] if lang == "ar" else F[k][1]
+            parts.append(f"<div><h3>{e(UI[lang]['what_is'].format(x=F[k][0]))}</h3><p>{e(text)}</p></div>")
     return '<section class="content cols">' + "".join(parts) + "</section>" if parts else ""
 
 # ---------------- build ----------------
@@ -329,34 +455,74 @@ def build():
               '<div><h3>Phone and computer</h3><p>Works on Android, iPhone, Windows and Mac. Install it from your browser and it opens like an app, even offline.</p></div>'
               "</section>"
             + ad("content") + faq_html(home_faq))
-    urls.append(page("", title=home_title, desc=home_desc, main=main, app=True,
+    urls.append(page("", title=home_title, desc=home_desc, main=main, app=True, pair=("", "ar"),
                      ld=[app_ld("K.Noor Converter", home_desc, BASE_URL), faq_ld(home_faq)]))
+
+    # Arabic home
+    H = HOME_AR
+    ar_faq = H["faq"] + GENERIC_FAQ_AR
+    main = (app_block(H["h1"], H["lead"], lang="ar") + ad("top")
+            + '<section class="content"><h2>' + UI["ar"]["popular"] + '</h2><div class="links">'
+            + "".join(f'<a href="{{{{home}}}}{p[0]}/">{e(h1_of(p, "ar"))}</a>' for p in PAGES[:16])
+            + f'<a href="{{{{home}}}}converters/"><b>{UI["ar"]["all_conv_link"]}</b></a></div></section>'
+            + '<section class="content cols3">' + "".join(f"<div><h3>{e(a)}</h3><p>{e(b)}</p></div>" for a, b in H["cols"]) + "</section>"
+            + ad("content") + faq_html(ar_faq, "ar"))
+    urls.append(page("ar", title=H["title"], desc=H["desc"], main=main, app=True, lang="ar", pair=("", "ar"),
+                     ld=[app_ld("محوّل K.Noor", H["desc"], url_of("ar"), "ar"), faq_ld(ar_faq)]))
 
     # conversion pages
     for p in PAGES:
         slug, src, dst, fmt, h1, title, desc, lead, faqs = p[:9]
-        preset = {"fmt": fmt, **(p[9] if len(p) > 9 else {})}
+        extras = dict(p[9]) if len(p) > 9 else {}
+        how = extras.pop("how", None)
+        preset = {"fmt": fmt, **extras}
         attrs = "".join(f' data-preset-{k}="{e(v)}"' for k, v in preset.items())
         src_name = F[src][0] if src in F else ("audio" if src == "audio" else "video")
         drop_title = f"Drop your {e(src_name)} files here or <u>tap to choose</u>" if src in F else "Drop your files here or <u>tap to choose</u>"
         items = faqs + GENERIC_FAQ
         main = (app_block(h1, lead, drop_title=drop_title)
-                + ad("top") + steps(src_name, dst, "How to compress a video" if slug == "video-compressor" else None) + about_formats(src, dst) + ad("content")
+                + ad("top") + steps(src_name, dst, how) + about_formats(src, dst) + ad("content")
                 + faq_html(items) + related(slug, src, dst))
         url = BASE_URL + slug + "/"
-        urls.append(page(slug, title=title, desc=desc, main=main, app=True, body_attrs=attrs,
+        urls.append(page(slug, title=title, desc=desc, main=main, app=True, body_attrs=attrs, pair=(slug, "ar/" + slug),
                          ld=[app_ld(h1, desc, url), faq_ld(items), crumbs_ld([("Converter", BASE_URL), (h1, url)])]))
 
+        # Arabic version
+        a = PAGES_AR[slug]
+        a_h1, a_title, a_desc, a_lead, a_faqs = a[:5]
+        a_how = a[5] if len(a) > 5 else None
+        t = UI["ar"]
+        a_src = F[src][0] if src in F else (t["generic_audio"] if src == "audio" else t["generic_video"])
+        a_drop = t["drop_src"].format(src=e(a_src)) if src in F else t["drop_any"]
+        a_items = a_faqs + GENERIC_FAQ_AR
+        main = (app_block(a_h1, a_lead, drop_title=a_drop, lang="ar")
+                + ad("top") + steps(a_src, dst, a_how, "ar") + about_formats(src, dst, "ar") + ad("content")
+                + faq_html(a_items, "ar") + related(slug, src, dst, lang="ar"))
+        a_url = url_of("ar/" + slug)
+        urls.append(page("ar/" + slug, title=a_title, desc=a_desc, main=main, app=True, body_attrs=attrs, lang="ar",
+                         pair=(slug, "ar/" + slug),
+                         ld=[app_ld(a_h1, a_desc, a_url, "ar"), faq_ld(a_items),
+                             crumbs_ld([(t["crumb"], url_of("ar")), (a_h1, a_url)])]))
+
     # all converters
-    groups = [("Convert to MP4", [p for p in PAGES if p[2] == "mp4"]),
-              ("Convert video to other formats", [p for p in PAGES if p[2] in ("webm", "avi", "mov", "mkv")]),
-              ("Audio and MP3", [p for p in PAGES if p[2] in ("mp3", "wav")]),
-              ("GIF", [p for p in PAGES if p[2] == "gif"])]
+    TOOLS = ("video-compressor", "compress-video-for-whatsapp", "compress-video-for-email", "cut-video", "resize-video", "remove-audio-from-video")
+    conv = [p for p in PAGES if p[0] not in TOOLS]
+    groups = [("Convert to MP4", [p for p in conv if p[2] == "mp4"]),
+              ("Convert video to other formats", [p for p in conv if p[2] in ("webm", "avi", "mov", "mkv")]),
+              ("Audio and MP3", [p for p in conv if p[2] in ("mp3", "wav", "m4a")]),
+              ("GIF", [p for p in conv if p[2] == "gif"]),
+              ("Video tools", [p for p in PAGES if p[0] in TOOLS])]
     main = ('<div class="hero"><h1>All converters</h1><p class="lead">Every converter uses the same private engine: pick the one that matches your files, or use the main converter and choose any format.</p></div>'
             + "".join(f'<section class="content"><h2>{e(g)}</h2><div class="links">' + "".join(
                 f'<a href="{{{{root}}}}{p[0]}/">{e(p[4])}</a>' for p in ps) + "</div></section>" for g, ps in groups))
-    urls.append(page("converters", title="All Converters | K.Noor Converter",
+    urls.append(page("converters", title="All Converters | K.Noor Converter", pair=("converters", "ar/converters"),
                      desc="All free K.Noor converters: MP4, MKV, MOV, AVI, WebM, MP3, WAV, GIF and more. No upload, works on phone and PC.", main=main))
+    main = (f'<div class="hero"><h1>{UI["ar"]["all_conv"]}</h1><p class="lead">{e(HOME_AR["conv_lead"])}</p></div>'
+            + "".join(f'<section class="content"><h2>{e(g)}</h2><div class="links">' + "".join(
+                f'<a href="{{{{home}}}}{p[0]}/">{e(h1_of(p, "ar"))}</a>' for p in ps) + "</div></section>"
+                for g, (_, ps) in zip(HOME_AR["groups"], groups)))
+    urls.append(page("ar/converters", title=HOME_AR["conv_title"], desc=HOME_AR["conv_desc"], main=main,
+                     lang="ar", pair=("converters", "ar/converters")))
 
     # legal and info pages
     def doc(path, title, desc, body):

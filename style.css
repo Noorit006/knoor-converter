@@ -123,7 +123,7 @@ a{color:var(--lime)}
 .content p{margin:0;color:#c9c9d3}
 .cols{display:grid;grid-template-columns:1fr 1fr;gap:20px}
 .cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.steps{margin:0;padding-left:20px;color:#c9c9d3}
+.steps{margin:0;padding-inline-start:20px;color:#c9c9d3}
 .steps li{margin:6px 0}
 .steps b{color:var(--text)}
 .links{display:flex;flex-wrap:wrap;gap:8px}
@@ -150,3 +150,9 @@ footer{padding:28px 16px 0}
   .cols,.cols3{grid-template-columns:1fr}
   .doc{padding:18px}
 }
+
+/* language switch and Arabic */
+.lang-switch{font-size:13px;color:var(--mute);text-decoration:none;padding:6px 10px;border:1px solid var(--line);border-radius:999px;white-space:nowrap}
+.lang-switch:hover{color:var(--text)}
+html[lang=ar] body{font-family:"Readex Pro",Sora,system-ui,"Segoe UI",Tahoma,sans-serif}
+html[lang=ar] .lang-switch{font-family:Sora,system-ui,sans-serif}
