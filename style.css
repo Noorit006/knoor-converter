@@ -151,8 +151,16 @@ footer{padding:28px 16px 0}
   .doc{padding:18px}
 }
 
-/* language switch and Arabic */
-.lang-switch{font-size:13px;color:var(--mute);text-decoration:none;padding:6px 10px;border:1px solid var(--line);border-radius:999px;white-space:nowrap}
-.lang-switch:hover{color:var(--text)}
+/* language menu and Arabic */
+.lang-menu{position:relative}
+.lang-menu summary{list-style:none;display:flex;align-items:center;gap:6px;cursor:pointer;font-size:13px;color:var(--mute);padding:6px 10px;border:1px solid var(--line);border-radius:999px;white-space:nowrap;user-select:none}
+.lang-menu summary::-webkit-details-marker{display:none}
+.lang-menu summary:hover,.lang-menu[open] summary{color:var(--text)}
+.lang-menu summary svg{width:16px;height:16px}
+.lang-list{position:absolute;inset-inline-end:0;top:calc(100% + 6px);z-index:50;min-width:150px;background:var(--ink2);border:1px solid var(--line);border-radius:12px;padding:6px;display:grid;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.lang-list a{padding:8px 10px;border-radius:8px;color:var(--text);text-decoration:none;font-size:14px}
+.lang-list a:hover{background:var(--ink3)}
+.lang-list a[aria-current]{color:var(--lime);font-weight:600}
 html[lang=ar] body{font-family:"Readex Pro",Sora,system-ui,"Segoe UI",Tahoma,sans-serif}
-html[lang=ar] .lang-switch{font-family:Sora,system-ui,sans-serif}
+.lang-list a[lang=ar]{font-family:"Readex Pro",Tahoma,sans-serif}
+@media (max-width:520px){.lang-menu summary span{display:none}}

@@ -5,7 +5,19 @@ Edit BASE_URL after buying the domain and ADSENSE_CLIENT after AdSense approval,
 """
 import html, json, datetime, pathlib, shutil, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from i18n import UI, F_AR, GENERIC_FAQ_AR, HOME_AR, PAGES_AR
+import importlib
+# languages, in the order they appear in the language menu (English first; page content for English is below)
+LANG_ORDER = ["en", "es", "pt", "fr", "ar"]
+LANG_ORDER = [c for c in LANG_ORDER if (pathlib.Path(__file__).resolve().parent / "lang" / f"{c}.py").exists()]
+L = {c: importlib.import_module("lang." + c) for c in LANG_ORDER}
+UI = {c: L[c].UI for c in LANG_ORDER}
+
+def prefix(lang):
+    return "" if lang == "en" else lang + "/"
+
+def alts_for(path):
+    """Same page in every language: '' -> {'en': '', 'ar': 'ar', ...}; 'cut-video' -> {'en': 'cut-video', 'ar': 'ar/cut-video'}."""
+    return {c: (prefix(c) + path).rstrip("/") for c in LANG_ORDER}
 
 # ---------------- settings ----------------
 BASE_URL = "https://converter.knoortools.com/"   # final address of the site, ending in /
@@ -356,35 +368,41 @@ def crumbs_ld(items):
 def url_of(path):
     return BASE_URL + (path + "/" if path else "")
 
-def page(path, *, title, desc, main, ld=(), body_attrs="", app=False, lang="en", pair=None):
+def page(path, *, title, desc, main, ld=(), body_attrs="", app=False, lang="en", alts=None):
     """path '' = home, 'mkv-to-mp4' = /mkv-to-mp4/, 'ar/mkv-to-mp4' = Arabic page.
-    pair = (english path, arabic path) when the page exists in both languages."""
+    alts = {language: path} when the page exists in every language."""
     t = UI[lang]
+    M = L[lang]
     depth = len([p for p in path.split("/") if p])
     root = "../" * depth if depth else "./"
-    home = root + ("ar/" if lang == "ar" else "")
+    home = root + prefix(lang)
     canonical = url_of(path)
-    if pair:
-        en_p, ar_p = pair
-        hreflang = (f'<link rel="alternate" hreflang="en" href="{url_of(en_p)}">\n'
-                    f'<link rel="alternate" hreflang="ar" href="{url_of(ar_p)}">\n'
-                    f'<link rel="alternate" hreflang="x-default" href="{url_of(en_p)}">')
-        other = ar_p if lang == "en" else en_p
-        alt_url = root + (other + "/" if other else "")
+    if alts:
+        hreflang = "\n".join(f'<link rel="alternate" hreflang="{c}" href="{url_of(alts[c])}">' for c in LANG_ORDER) + \
+                   f'\n<link rel="alternate" hreflang="x-default" href="{url_of(alts["en"])}">'
     else:
         hreflang = ""
-        alt_url = root + ("ar/" if lang == "en" else "")
+    items = []
+    for c in LANG_ORDER:
+        target = alts[c] if alts else prefix(c).rstrip("/")
+        href = root + (target + "/" if target else "")
+        cur = ' aria-current="true"' if c == lang else ""
+        items.append(f'<a href="{href}" hreflang="{c}" lang="{c}"{cur}>{L[c].NAME}</a>')
+    lang_menu = ('<details class="lang-menu"><summary aria-label="Language"><svg viewBox="0 0 24 24" aria-hidden="true">'
+                 '<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/>'
+                 '<path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>'
+                 f'<span>{M.NAME}</span></summary><div class="lang-list">' + "".join(items) + "</div></details>")
     top_right = (f'<span id="engine" class="pill">{t["engine_idle"]}</span>'
                  f'<button id="installBtn" class="btn ghost small" hidden>{t["install"]}</button>') if app else \
                 f'<a class="btn primary small" href="{home}">{t["open_conv"]}</a>'
-    scripts = f'<script type="module" src="{root}app.js"></script>' if app else \
+    strings = f'<script>window.KNC_STR={json.dumps(M.JS, ensure_ascii=False)}</script>' if (app and M.JS) else ""
+    scripts = strings + f'<script type="module" src="{root}app.js"></script>' if app else \
               f"<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('{root}sw.js').catch(()=>{{}})</script>"
     out = TEMPLATE
     for k, v in {
         "title": e(title), "desc": e(desc), "canonical": canonical, "base": BASE_URL,
-        "lang": lang, "dir": "rtl" if lang == "ar" else "ltr", "hreflang": hreflang, "alt_url": alt_url,
-        "locale": "ar_AR" if lang == "ar" else "en_US", "home": home,
-        "font_extra": "&family=Readex+Pro:wght@400;600;700" if lang == "ar" else "",
+        "lang": lang, "dir": M.DIR, "hreflang": hreflang, "lang_menu": lang_menu,
+        "locale": M.LOCALE, "home": home, "font_extra": M.FONT,
         "ads_head": ads_head(), "jsonld": "\n".join(jsonld(x) for x in ld), "body_attrs": body_attrs,
         "top_right": top_right, "main": main.replace("{{root}}", root).replace("{{home}}", home),
         "year": str(YEAR), "scripts": scripts, "root": root,
@@ -409,7 +427,7 @@ def app_block(h1, lead, drop_title=None, lang="en"):
     return b
 
 def h1_of(p, lang):
-    return PAGES_AR[p[0]][0] if lang == "ar" else p[4]
+    return p[4] if lang == "en" else L[lang].PAGES[p[0]][0]
 
 def related(slug, src, dst, n=8, lang="en"):
     """Links to other converters, preferring the same source or target."""
@@ -430,7 +448,7 @@ def about_formats(src, dst, lang="en"):
     parts = []
     for k in (src, dst):
         if k in F:
-            text = F_AR[k] if lang == "ar" else F[k][1]
+            text = F[k][1] if lang == "en" else L[lang].F[k]
             parts.append(f"<div><h3>{e(UI[lang]['what_is'].format(x=F[k][0]))}</h3><p>{e(text)}</p></div>")
     return '<section class="content cols">' + "".join(parts) + "</section>" if parts else ""
 
@@ -455,20 +473,20 @@ def build():
               '<div><h3>Phone and computer</h3><p>Works on Android, iPhone, Windows and Mac. Install it from your browser and it opens like an app, even offline.</p></div>'
               "</section>"
             + ad("content") + faq_html(home_faq))
-    urls.append(page("", title=home_title, desc=home_desc, main=main, app=True, pair=("", "ar"),
+    urls.append(page("", title=home_title, desc=home_desc, main=main, app=True, alts=alts_for(""),
                      ld=[app_ld("K.Noor Converter", home_desc, BASE_URL), faq_ld(home_faq)]))
 
-    # Arabic home
-    H = HOME_AR
-    ar_faq = H["faq"] + GENERIC_FAQ_AR
-    main = (app_block(H["h1"], H["lead"], lang="ar") + ad("top")
-            + '<section class="content"><h2>' + UI["ar"]["popular"] + '</h2><div class="links">'
-            + "".join(f'<a href="{{{{home}}}}{p[0]}/">{e(h1_of(p, "ar"))}</a>' for p in PAGES[:16])
-            + f'<a href="{{{{home}}}}converters/"><b>{UI["ar"]["all_conv_link"]}</b></a></div></section>'
-            + '<section class="content cols3">' + "".join(f"<div><h3>{e(a)}</h3><p>{e(b)}</p></div>" for a, b in H["cols"]) + "</section>"
-            + ad("content") + faq_html(ar_faq, "ar"))
-    urls.append(page("ar", title=H["title"], desc=H["desc"], main=main, app=True, lang="ar", pair=("", "ar"),
-                     ld=[app_ld("محوّل K.Noor", H["desc"], url_of("ar"), "ar"), faq_ld(ar_faq)]))
+    for c in LANG_ORDER[1:]:
+        H, t = L[c].HOME, UI[c]
+        l_faq = H["faq"] + L[c].GENERIC_FAQ
+        main = (app_block(H["h1"], H["lead"], lang=c) + ad("top")
+                + '<section class="content"><h2>' + t["popular"] + '</h2><div class="links">'
+                + "".join(f'<a href="{{{{home}}}}{p[0]}/">{e(h1_of(p, c))}</a>' for p in PAGES[:16])
+                + f'<a href="{{{{home}}}}converters/"><b>{t["all_conv_link"]}</b></a></div></section>'
+                + '<section class="content cols3">' + "".join(f"<div><h3>{e(a)}</h3><p>{e(b)}</p></div>" for a, b in H["cols"]) + "</section>"
+                + ad("content") + faq_html(l_faq, c))
+        urls.append(page(c, title=H["title"], desc=H["desc"], main=main, app=True, lang=c, alts=alts_for(""),
+                         ld=[app_ld(H["app_name"], H["desc"], url_of(c), c), faq_ld(l_faq)]))
 
     # conversion pages
     for p in PAGES:
@@ -484,25 +502,26 @@ def build():
                 + ad("top") + steps(src_name, dst, how) + about_formats(src, dst) + ad("content")
                 + faq_html(items) + related(slug, src, dst))
         url = BASE_URL + slug + "/"
-        urls.append(page(slug, title=title, desc=desc, main=main, app=True, body_attrs=attrs, pair=(slug, "ar/" + slug),
+        urls.append(page(slug, title=title, desc=desc, main=main, app=True, body_attrs=attrs, alts=alts_for(slug),
                          ld=[app_ld(h1, desc, url), faq_ld(items), crumbs_ld([("Converter", BASE_URL), (h1, url)])]))
 
-        # Arabic version
-        a = PAGES_AR[slug]
-        a_h1, a_title, a_desc, a_lead, a_faqs = a[:5]
-        a_how = a[5] if len(a) > 5 else None
-        t = UI["ar"]
-        a_src = F[src][0] if src in F else (t["generic_audio"] if src == "audio" else t["generic_video"])
-        a_drop = t["drop_src"].format(src=e(a_src)) if src in F else t["drop_any"]
-        a_items = a_faqs + GENERIC_FAQ_AR
-        main = (app_block(a_h1, a_lead, drop_title=a_drop, lang="ar")
-                + ad("top") + steps(a_src, dst, a_how, "ar") + about_formats(src, dst, "ar") + ad("content")
-                + faq_html(a_items, "ar") + related(slug, src, dst, lang="ar"))
-        a_url = url_of("ar/" + slug)
-        urls.append(page("ar/" + slug, title=a_title, desc=a_desc, main=main, app=True, body_attrs=attrs, lang="ar",
-                         pair=(slug, "ar/" + slug),
-                         ld=[app_ld(a_h1, a_desc, a_url, "ar"), faq_ld(a_items),
-                             crumbs_ld([(t["crumb"], url_of("ar")), (a_h1, a_url)])]))
+        # translated versions
+        for c in LANG_ORDER[1:]:
+            a = L[c].PAGES[slug]
+            a_h1, a_title, a_desc, a_lead, a_faqs = a[:5]
+            a_how = a[5] if len(a) > 5 else None
+            t = UI[c]
+            a_src = F[src][0] if src in F else (t["generic_audio"] if src == "audio" else t["generic_video"])
+            a_drop = t["drop_src"].format(src=e(a_src)) if src in F else t["drop_any"]
+            a_items = a_faqs + L[c].GENERIC_FAQ
+            main = (app_block(a_h1, a_lead, drop_title=a_drop, lang=c)
+                    + ad("top") + steps(a_src, dst, a_how, c) + about_formats(src, dst, c) + ad("content")
+                    + faq_html(a_items, c) + related(slug, src, dst, lang=c))
+            a_url = url_of(prefix(c) + slug)
+            urls.append(page(prefix(c) + slug, title=a_title, desc=a_desc, main=main, app=True, body_attrs=attrs, lang=c,
+                             alts=alts_for(slug),
+                             ld=[app_ld(a_h1, a_desc, a_url, c), faq_ld(a_items),
+                                 crumbs_ld([(t["crumb"], url_of(c)), (a_h1, a_url)])]))
 
     # all converters
     TOOLS = ("video-compressor", "compress-video-for-whatsapp", "compress-video-for-email", "cut-video", "resize-video", "remove-audio-from-video")
@@ -515,14 +534,16 @@ def build():
     main = ('<div class="hero"><h1>All converters</h1><p class="lead">Every converter uses the same private engine: pick the one that matches your files, or use the main converter and choose any format.</p></div>'
             + "".join(f'<section class="content"><h2>{e(g)}</h2><div class="links">' + "".join(
                 f'<a href="{{{{root}}}}{p[0]}/">{e(p[4])}</a>' for p in ps) + "</div></section>" for g, ps in groups))
-    urls.append(page("converters", title="All Converters | K.Noor Converter", pair=("converters", "ar/converters"),
+    urls.append(page("converters", title="All Converters | K.Noor Converter", alts=alts_for("converters"),
                      desc="All free K.Noor converters: MP4, MKV, MOV, AVI, WebM, MP3, WAV, GIF and more. No upload, works on phone and PC.", main=main))
-    main = (f'<div class="hero"><h1>{UI["ar"]["all_conv"]}</h1><p class="lead">{e(HOME_AR["conv_lead"])}</p></div>'
-            + "".join(f'<section class="content"><h2>{e(g)}</h2><div class="links">' + "".join(
-                f'<a href="{{{{home}}}}{p[0]}/">{e(h1_of(p, "ar"))}</a>' for p in ps) + "</div></section>"
-                for g, (_, ps) in zip(HOME_AR["groups"], groups)))
-    urls.append(page("ar/converters", title=HOME_AR["conv_title"], desc=HOME_AR["conv_desc"], main=main,
-                     lang="ar", pair=("converters", "ar/converters")))
+    for c in LANG_ORDER[1:]:
+        H, t = L[c].HOME, UI[c]
+        main = (f'<div class="hero"><h1>{t["all_conv"]}</h1><p class="lead">{e(H["conv_lead"])}</p></div>'
+                + "".join(f'<section class="content"><h2>{e(g)}</h2><div class="links">' + "".join(
+                    f'<a href="{{{{home}}}}{p[0]}/">{e(h1_of(p, c))}</a>' for p in ps) + "</div></section>"
+                    for g, (_, ps) in zip(H["groups"], groups)))
+        urls.append(page(c + "/converters", title=H["conv_title"], desc=H["conv_desc"], main=main,
+                         lang=c, alts=alts_for("converters")))
 
     # legal and info pages
     def doc(path, title, desc, body):
