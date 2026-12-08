@@ -364,6 +364,18 @@ function buildArgs(job, input, output, o) {
   return args;
 }
 
+// ---------- anonymous usage count ----------
+// Sends only "from format, to format, page language". No file name, size, cookie or ID.
+function countConversion(src, dst) {
+  if (location.hostname !== 'converter.knoortools.com') return;
+  try {
+    const s = String(src || '').toLowerCase();
+    navigator.sendBeacon('/api/c', new Blob([JSON.stringify({
+      s: /^[a-z0-9]{1,6}$/.test(s) ? s : 'other', d: dst, l: (document.documentElement.lang || 'en').slice(0, 2),
+    })], { type: 'application/json' }));
+  } catch {}
+}
+
 // ---------- convert ----------
 async function convertJob(job, o) {
   const f = o.fmt;
@@ -426,6 +438,7 @@ async function convertJob(job, o) {
     const outFile = new File([data], name, { type: f.mime });
     job.out = { name, size: outFile.size, file: outFile, url: URL.createObjectURL(outFile) };
     job.status = 'done'; job.pct = 1;
+    countConversion(ext, f.id);
   } finally {
     try { await ffmpeg.deleteFile(output); } catch {}
     if (mounted) { try { await ffmpeg.unmount(dir); await ffmpeg.deleteDir(dir); } catch {} }
