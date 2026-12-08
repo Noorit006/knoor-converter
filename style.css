@@ -163,4 +163,6 @@ footer{padding:28px 16px 0}
 .lang-list a[aria-current]{color:var(--lime);font-weight:600}
 html[lang=ar] body{font-family:"Readex Pro",Sora,system-ui,"Segoe UI",Tahoma,sans-serif}
 .lang-list a[lang=ar]{font-family:"Readex Pro",Tahoma,sans-serif}
+html[lang=ru] body{font-family:Inter,system-ui,"Segoe UI",sans-serif}
+html[lang=vi] body{font-family:"Be Vietnam Pro",system-ui,"Segoe UI",sans-serif}
 @media (max-width:520px){.lang-menu summary span{display:none}}
