@@ -1,0 +1,28 @@
+{
+  "name": "K.Noor Converter",
+  "short_name": "Converter",
+  "description": "Convert videos between any format on your phone or computer. Files never leave your device.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0e0e12",
+  "theme_color": "#0e0e12",
+  "categories": ["utilities", "multimedia", "productivity"],
+  "icons": [
+    { "src": "icons/knoor-app-icon-180.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "icons/knoor-app-icon-256.png", "sizes": "256x256", "type": "image/png" },
+    { "src": "icons/knoor-app-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/knoor-app-icon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ],
+  "file_handlers": [
+    {
+      "action": "./",
+      "accept": {
+        "video/*": [".mp4", ".mkv", ".mov", ".avi", ".webm", ".flv", ".wmv", ".3gp", ".mpg", ".mpeg", ".ts", ".m4v", ".ogv"],
+        "audio/*": [".mp3", ".m4a", ".wav", ".flac", ".aac", ".ogg", ".opus", ".wma"]
+      }
+    }
+  ],
+  "launch_handler": { "client_mode": "focus-existing" }
+}

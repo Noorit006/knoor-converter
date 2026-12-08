@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{title}}</title>
+<meta name="description" content="{{desc}}">
+<link rel="canonical" href="{{canonical}}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="K.Noor Converter">
+<meta property="og:title" content="{{title}}">
+<meta property="og:description" content="{{desc}}">
+<meta property="og:url" content="{{canonical}}">
+<meta property="og:image" content="{{base}}icons/knoor-app-icon-512.png">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0e0e12">
+<link rel="manifest" href="{{root}}manifest.webmanifest">
+<link rel="icon" href="{{root}}icons/favicon.ico" sizes="any">
+<link rel="icon" href="{{root}}icons/knoor-app-icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{{root}}icons/knoor-app-icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{root}}style.css">
+{{ads_head}}
+{{jsonld}}
+</head>
+<body{{body_attrs}}>
+<header class="top">
+  <a class="brand" href="{{root}}">
+    <img src="{{root}}icons/knoor-mark.svg" alt="" width="34" height="34">
+    <div>
+      <div class="name">K.Noor <span>Converter</span></div>
+      <div class="tag">Any video, any format</div>
+    </div>
+  </a>
+  <div class="top-right">
+    {{top_right}}
+  </div>
+</header>
+
+<main>
+{{main}}
+</main>
+
+<footer>
+  <nav class="foot-links">
+    <a href="{{root}}">Converter</a>
+    <a href="{{root}}converters/">All converters</a>
+    <a href="{{root}}about/">About</a>
+    <a href="{{root}}privacy/">Privacy</a>
+    <a href="{{root}}terms/">Terms</a>
+    <a href="{{root}}contact/">Contact</a>
+  </nav>
+  <div>&copy; {{year}} K.Noor Tools &middot; Powered by FFmpeg (LGPL/GPL)</div>
+</footer>
+{{scripts}}
+</body>
+</html>
