@@ -1,5 +1,5 @@
 // Offline cache: app shell is precached; the 32 MB engine is cached the first time it is downloaded.
-const VERSION = 'knc-v1.3.0';
+const VERSION = 'knc-v1.4.0';
 const SHELL = [
   './', 'index.html', 'style.css', 'app.js', 'manifest.webmanifest',
   'icons/favicon.ico', 'icons/knoor-app-icon.svg', 'icons/knoor-mark.svg',

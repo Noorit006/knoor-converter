@@ -7,7 +7,7 @@ import html, json, datetime, pathlib, shutil, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import importlib
 # languages, in the order they appear in the language menu (English first; page content for English is below)
-LANG_ORDER = ["en", "es", "pt", "fr", "ar"]
+LANG_ORDER = ["en", "es", "pt", "fr", "de", "id", "tr", "ar"]
 LANG_ORDER = [c for c in LANG_ORDER if (pathlib.Path(__file__).resolve().parent / "lang" / f"{c}.py").exists()]
 L = {c: importlib.import_module("lang." + c) for c in LANG_ORDER}
 UI = {c: L[c].UI for c in LANG_ORDER}
