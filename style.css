@@ -169,3 +169,5 @@ html[lang=ur] body{font-family:"Noto Naskh Arabic",system-ui,"Segoe UI",Tahoma,s
 .lang-list a[lang=ur]{font-family:"Noto Naskh Arabic",Tahoma,sans-serif}
 html[lang=ja] body{font-family:Sora,"Noto Sans JP",system-ui,sans-serif}
 @media (max-width:520px){.lang-menu summary span{display:none}}
+html[lang=hi] body{font-family:"Noto Sans Devanagari",Sora,system-ui,"Segoe UI",sans-serif;line-height:1.7}
+.lang-list a[lang=hi]{font-family:"Noto Sans Devanagari",sans-serif}
