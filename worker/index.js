@@ -13,6 +13,14 @@ export default {
     const url = new URL(request.url);
     if (url.pathname === '/api/c') {
       if (request.method !== 'POST') return new Response(null, { status: 405 });
+      // Only our own pages may count (blocks other sites and most scripts).
+      if (request.headers.get('Origin') !== url.origin) return new Response(null, { status: 403 });
+      // At most 30 counts a minute from one visitor. The address is used only
+      // for this check, in memory, and is never stored.
+      if (env.COUNT_LIMIT) {
+        const { success } = await env.COUNT_LIMIT.limit({ key: request.headers.get('CF-Connecting-IP') || 'unknown' });
+        if (!success) return new Response(null, { status: 429 });
+      }
       let body;
       try { body = await request.json(); } catch { return new Response(null, { status: 400 }); }
       const src = String(body.s || '').toLowerCase();

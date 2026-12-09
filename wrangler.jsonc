@@ -15,6 +15,10 @@
     "html_handling": "auto-trailing-slash",
     "run_worker_first": ["/api/*"]
   },
+  // Anti-spam for /api/c: at most 30 counts a minute from one visitor
+  "ratelimits": [
+    { "name": "COUNT_LIMIT", "namespace_id": "1001", "simple": { "limit": 30, "period": 60 } }
+  ],
   "d1_databases": [
     { "binding": "DB", "database_name": "knoor-stats", "database_id": "15cc8d1f-f0e7-4a76-ab96-9d414c05b427" }
   ]

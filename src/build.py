@@ -337,6 +337,47 @@ def ads_head():
         return ""
     return f'<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={ADSENSE_CLIENT}" crossorigin="anonymous"></script>'
 
+def security_headers():
+    """_headers file: Cloudflare adds these to every page and file.
+
+    The Content-Security-Policy lists every outside source the site uses:
+    the ffmpeg engine (jsDelivr), Google Fonts and Cloudflare Web Analytics.
+    'wasm-unsafe-eval' lets the browser run the ffmpeg WebAssembly engine;
+    'unsafe-inline' is for the small inline string script on translated pages.
+    With AdSense on, ads load from many Google hosts, so the policy opens
+    scripts, frames, images and connections to any https source.
+    """
+    ads = bool(ADSENSE_CLIENT)
+    https = " https:" if ads else ""
+    csp = "; ".join([
+        "default-src 'self'",
+        "script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://static.cloudflareinsights.com" + https,
+        "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+        "font-src 'self' https://fonts.gstatic.com",
+        "img-src 'self' data: blob:" + https,
+        "media-src 'self' blob:",
+        "connect-src 'self' blob: data: https://cdn.jsdelivr.net https://cloudflareinsights.com" + https,
+        "worker-src 'self' blob:",
+        "frame-src " + ("https:" if ads else "'none'"),
+        "object-src 'none'",
+        "base-uri 'self'",
+        "form-action 'self'",
+        "frame-ancestors 'none'",
+        "manifest-src 'self'",
+        "upgrade-insecure-requests",
+    ])
+    return "\n".join([
+        "/*",
+        f"  Content-Security-Policy: {csp}",
+        "  Strict-Transport-Security: max-age=31536000; includeSubDomains",
+        "  X-Content-Type-Options: nosniff",
+        "  X-Frame-Options: DENY",
+        "  Referrer-Policy: strict-origin-when-cross-origin",
+        "  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()",
+        "  Cross-Origin-Opener-Policy: same-origin",
+        "",
+    ])
+
 def ad(slot):
     """Ad box; empty until AdSense is set up."""
     if not ADSENSE_CLIENT:
@@ -603,6 +644,7 @@ def build():
     if ADSENSE_CLIENT:
         pub = ADSENSE_CLIENT.replace("ca-", "")
         (OUT / "ads.txt").write_text(f"google.com, {pub}, DIRECT, f08c47fec0942fa0\n", encoding="utf-8")
+    (OUT / "_headers").write_text(security_headers(), encoding="utf-8")
     print(f"built {len(urls)} pages into {OUT}")
 
 if __name__ == "__main__":
