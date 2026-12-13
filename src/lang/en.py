@@ -59,3 +59,15 @@ UI = {'tag': 'Any video, any format',
  'crumb': 'Converter'}
 
 JS = {}
+
+# added 2026-12-13: no-install badges, share-the-tool card
+UI.update({
+ "b_install": "No download or install",
+ "b_signup": "No sign-up",
+ "b_mark": "No watermark",
+ "b_free": "100% free",
+ "share_title": "Did it work? Share K.Noor Converter with a friend who needs it.",
+ "share_wa": "Share on WhatsApp",
+ "share_copy": "Copy link",
+ "share_msg": "Free video converter that works right in your browser:"
+})

@@ -336,3 +336,20 @@ JS = {
     "Animated, no sound": "Ảnh động, không tiếng",
     "Animated WebP": "WebP động",
 }
+
+# added 2026-12-13: no-install badges, share-the-tool card
+UI.update({
+ "b_install": "Không cần tải hay cài đặt",
+ "b_signup": "Không cần đăng ký",
+ "b_mark": "Không có watermark",
+ "b_free": "Miễn phí 100%",
+ "share_title": "Dùng được chứ? Chia sẻ K.Noor Converter cho bạn bè đang cần.",
+ "share_wa": "Chia sẻ qua WhatsApp",
+ "share_copy": "Sao chép liên kết",
+ "share_msg": "Công cụ chuyển đổi video miễn phí, chạy ngay trên trình duyệt:"
+})
+JS.update({
+ "Play": "Phát",
+ "Close": "Đóng",
+ "Link copied": "Đã sao chép liên kết"
+})

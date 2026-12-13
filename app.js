@@ -181,7 +181,15 @@ function renderJob(job) {
   let actions = '';
   if (job.status === 'done' && job.out) {
     actions = `<a class="btn primary small" href="${job.out.url}" download="${esc(job.out.name)}">${T('Download')}</a>`;
+    if (canPreview(job.out)) actions += `<button class="btn ghost small" data-play="${job.id}">${job.preview ? T('Close') : T('Play')}</button>`;
     if (canShare(job.out)) actions += `<button class="btn ghost small" data-share="${job.id}">${T('Share')}</button>`;
+  }
+  let preview = '';
+  if (job.preview && job.status === 'done' && job.out) {
+    const k = previewKind(job.out);
+    preview = '<div class="preview">' + (k === 'img' ? `<img src="${job.out.url}" alt="">`
+      : k === 'audio' ? `<audio src="${job.out.url}" controls autoplay></audio>`
+      : `<video src="${job.out.url}" controls autoplay playsinline></video>`) + '</div>';
   }
   li.innerHTML = `
     <div class="job-top">
@@ -193,7 +201,17 @@ function renderJob(job) {
       ${job.status === 'working' || job.status === 'reading' ? '' : `<button class="job-x" data-rm="${job.id}" aria-label="${T('Remove')}">×</button>`}
     </div>
     <div class="prog"><i style="width:${(job.status === 'done' || job.status === 'error' ? 1 : job.pct) * 100}%"></i></div>
-    <div class="job-status"><span class="st">${esc(st)}${eta}</span><span class="job-actions">${actions}</span></div>`;
+    <div class="job-status"><span class="st">${esc(st)}${eta}</span><span class="job-actions">${actions}</span></div>${preview}`;
+}
+// play the result right on the page, without downloading it first
+function previewKind(out) {
+  const m = out.file.type || '';
+  return m.startsWith('image/') ? 'img' : m.startsWith('audio/') ? 'audio' : 'video';
+}
+function canPreview(out) {
+  const k = previewKind(out);
+  if (k === 'img') return true;
+  try { return document.createElement(k).canPlayType(out.file.type) !== ''; } catch { return false; }
 }
 $('#queue').addEventListener('click', e => {
   const rm = e.target.closest('[data-rm]');
@@ -202,6 +220,11 @@ $('#queue').addEventListener('click', e => {
     if (i >= 0) { if (jobs[i].out) URL.revokeObjectURL(jobs[i].out.url); jobs.splice(i, 1); }
     document.getElementById('job' + rm.dataset.rm)?.remove();
     $('#queueWrap').hidden = jobs.length === 0; updateCount(); updateConvertBtn();
+  }
+  const pl = e.target.closest('[data-play]');
+  if (pl) {
+    const job = jobs.find(j => j.id === +pl.dataset.play);
+    if (job) { job.preview = !job.preview; renderJob(job); }
   }
   const sh = e.target.closest('[data-share]');
   if (sh) {
@@ -475,7 +498,28 @@ $('#convertBtn').onclick = async () => {
   state.running = false; state.cancel = false; updateConvertBtn();
   const done = jobs.filter(j => j.status === 'done').length;
   document.title = done ? `(${done} done) K.Noor Converter` : 'K.Noor Converter';
+  if (done) showShareTool();
 };
+
+// ---------- "share this tool" card, shown after a successful conversion ----------
+function pageUrl() {
+  return document.querySelector('link[rel=canonical]')?.href || location.href;
+}
+function showShareTool() {
+  const box = $('#shareTool');
+  if (!box || !box.hidden) return;
+  const text = (box.dataset.msg || 'Free video converter that works right in your browser:') + ' ' + pageUrl();
+  $('#shareWa').href = 'https://wa.me/?text=' + encodeURIComponent(text);
+  box.hidden = false;
+}
+$('#shareCopy')?.addEventListener('click', async () => {
+  const url = pageUrl();
+  try {
+    if (navigator.share && /Android|iPhone|iPad|Mobile/i.test(navigator.userAgent)) { await navigator.share({ url }); return; }
+    await navigator.clipboard.writeText(url);
+    $('#shareCopy').textContent = T('Link copied');
+  } catch {}
+});
 
 $('#cancelBtn').onclick = async () => {
   state.cancel = true;

@@ -63,6 +63,12 @@
   <div class="hero">
     <h1>Ücretsiz Video Dönüştürücü</h1>
     <p class="lead">Her türlü video veya ses dosyasını telefonunuzda ya da bilgisayarınızda dönüştürün. Hızlı, gizli ve ücretsiz; hiçbir şey yüklenmez.</p>
+    <ul class="badges">
+      <li>İndirme veya kurulum yok</li>
+      <li>Üyelik yok</li>
+      <li>Filigran yok</li>
+      <li>%100 ücretsiz</li>
+    </ul>
   </div>
 
   <section id="drop" class="drop" tabindex="0" role="button" aria-label="Video veya ses dosyası seç">
@@ -125,6 +131,14 @@
     <ul id="queue" class="queue"></ul>
   </section>
 
+  <section id="shareTool" class="share-tool" hidden data-msg="Ücretsiz video dönüştürücü, doğrudan tarayıcıda:">
+    <p>İşe yaradı mı? K.Noor Converter'ı ihtiyacı olan bir arkadaşınla paylaş.</p>
+    <div class="share-btns">
+      <a id="shareWa" class="btn wa small" href="https://wa.me/" target="_blank" rel="noopener">WhatsApp'ta paylaş</a>
+      <button id="shareCopy" class="btn ghost small" type="button">Bağlantıyı kopyala</button>
+    </div>
+  </section>
+
   <p class="privacy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="m8.5 12 2.5 2.5 4.5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
   Dosyalarınız cihazınızdan hiç çıkmaz. Her şey burada, hiçbir şey yüklenmeden dönüştürülür.</p>
   <p id="iosTip" class="tip" hidden>iPhone'a yüklemek için: <b>Paylaş</b>'a, ardından <b>Ana Ekrana Ekle</b>'ye dokunun.</p>
@@ -147,7 +161,7 @@
   </nav>
   <div>&copy; 2026 K.Noor Tools &middot; Powered by FFmpeg (LGPL/GPL)</div>
 </footer>
-<script>window.KNC_STR={"Convert {n} files to {f}": "{n} dosyayı {f} formatına dönüştür", "Convert to {f}": "{f} formatına dönüştür", "Auto (480 wide)": "Otomatik (480 genişlik)", "Same as original": "Orijinalle aynı", "Waiting": "Bekliyor", "Reading file…": "Dosya okunuyor…", "Converting… ": "Dönüştürülüyor… ", "Done → ": "Bitti → ", "Failed: ": "Başarısız: ", "Stopped": "Durduruldu", "Download": "İndir", "Share": "Paylaş", "Remove": "Kaldır", "Converting…": "Dönüştürülüyor…", "Could not download engine (": "Motor indirilemedi (", "Engine: loading ": "Motor: yükleniyor ", "Engine: loading…": "Motor: yükleniyor…", "Engine: ready": "Motor: hazır", "Engine: failed": "Motor: başarısız", "The converter engine could not load. Check your internet connection and reload the page.": "Dönüştürücü motoru yüklenemedi. İnternet bağlantınızı kontrol edip sayfayı yenileyin.", "This file has no sound to extract": "Bu dosyada çıkarılacak ses yok", "This file has no video": "Bu dosyada video yok", "This file has no video. Choose an audio format instead.": "Bu dosyada video yok. Bunun yerine bir ses formatı seçin.", "Not a video or audio file, or the format is not supported": "Video veya ses dosyası değil ya da format desteklenmiyor", "Conversion failed (code ": "Dönüştürme başarısız (kod ", "Output is empty": "Çıktı boş", "Start and end must look like 1:30 or 90": "Başlangıç ve bitiş 1:30 veya 90 gibi olmalı", "End must be after start": "Bitiş başlangıçtan sonra olmalı", "Plays everywhere": "Her yerde oynar", "Web / Chrome": "Web / Chrome", "Old players / TV": "Eski oynatıcılar / TV", "iTunes video": "iTunes videosu", "Flash video": "Flash video", "Basic phones": "Basit telefonlar", "MPEG-TS stream": "MPEG-TS akışı", "Most common": "En yaygın", "Uncompressed": "Sıkıştırılmamış", "Lossless": "Kayıpsız", "Raw AAC": "Ham AAC", "Small, clear": "Küçük, net", "Animated, no sound": "Hareketli, sessiz", "Animated WebP": "Hareketli WebP"}</script><script type="module" src="../app.js"></script>
+<script>window.KNC_STR={"Convert {n} files to {f}": "{n} dosyayı {f} formatına dönüştür", "Convert to {f}": "{f} formatına dönüştür", "Auto (480 wide)": "Otomatik (480 genişlik)", "Same as original": "Orijinalle aynı", "Waiting": "Bekliyor", "Reading file…": "Dosya okunuyor…", "Converting… ": "Dönüştürülüyor… ", "Done → ": "Bitti → ", "Failed: ": "Başarısız: ", "Stopped": "Durduruldu", "Download": "İndir", "Share": "Paylaş", "Remove": "Kaldır", "Converting…": "Dönüştürülüyor…", "Could not download engine (": "Motor indirilemedi (", "Engine: loading ": "Motor: yükleniyor ", "Engine: loading…": "Motor: yükleniyor…", "Engine: ready": "Motor: hazır", "Engine: failed": "Motor: başarısız", "The converter engine could not load. Check your internet connection and reload the page.": "Dönüştürücü motoru yüklenemedi. İnternet bağlantınızı kontrol edip sayfayı yenileyin.", "This file has no sound to extract": "Bu dosyada çıkarılacak ses yok", "This file has no video": "Bu dosyada video yok", "This file has no video. Choose an audio format instead.": "Bu dosyada video yok. Bunun yerine bir ses formatı seçin.", "Not a video or audio file, or the format is not supported": "Video veya ses dosyası değil ya da format desteklenmiyor", "Conversion failed (code ": "Dönüştürme başarısız (kod ", "Output is empty": "Çıktı boş", "Start and end must look like 1:30 or 90": "Başlangıç ve bitiş 1:30 veya 90 gibi olmalı", "End must be after start": "Bitiş başlangıçtan sonra olmalı", "Plays everywhere": "Her yerde oynar", "Web / Chrome": "Web / Chrome", "Old players / TV": "Eski oynatıcılar / TV", "iTunes video": "iTunes videosu", "Flash video": "Flash video", "Basic phones": "Basit telefonlar", "MPEG-TS stream": "MPEG-TS akışı", "Most common": "En yaygın", "Uncompressed": "Sıkıştırılmamış", "Lossless": "Kayıpsız", "Raw AAC": "Ham AAC", "Small, clear": "Küçük, net", "Animated, no sound": "Hareketli, sessiz", "Animated WebP": "Hareketli WebP", "Play": "Oynat", "Close": "Kapat", "Link copied": "Bağlantı kopyalandı"}</script><script type="module" src="../app.js"></script>
 <!-- Cloudflare Web Analytics: cookie-free visit counts --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "2f0c1835a9ba43ebb4eb9e9190989ac2"}'></script>
 </body>
 </html>

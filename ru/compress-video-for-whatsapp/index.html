@@ -64,6 +64,12 @@
   <div class="hero">
     <h1>Сжать видео для WhatsApp</h1>
     <p class="lead">WhatsApp пишет, что видео слишком большое? Уменьшите его здесь в пару касаний и отправьте прямо в чат. Видео остаётся на телефоне.</p>
+    <ul class="badges">
+      <li>Без скачивания и установки</li>
+      <li>Без регистрации</li>
+      <li>Без водяного знака</li>
+      <li>100% бесплатно</li>
+    </ul>
   </div>
 
   <section id="drop" class="drop" tabindex="0" role="button" aria-label="Выбрать видео- или аудиофайлы">
@@ -126,6 +132,14 @@
     <ul id="queue" class="queue"></ul>
   </section>
 
+  <section id="shareTool" class="share-tool" hidden data-msg="Бесплатный конвертер видео прямо в браузере:">
+    <p>Получилось? Поделитесь K.Noor Converter с другом, которому он нужен.</p>
+    <div class="share-btns">
+      <a id="shareWa" class="btn wa small" href="https://wa.me/" target="_blank" rel="noopener">Поделиться в WhatsApp</a>
+      <button id="shareCopy" class="btn ghost small" type="button">Копировать ссылку</button>
+    </div>
+  </section>
+
   <p class="privacy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="m8.5 12 2.5 2.5 4.5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
   Ваши файлы никогда не покидают устройство. Всё конвертируется прямо здесь, без загрузки.</p>
   <p id="iosTip" class="tip" hidden>Чтобы установить на iPhone: нажмите <b>Поделиться</b>, затем <b>На экран «Домой»</b>.</p>
@@ -148,7 +162,7 @@
   </nav>
   <div>&copy; 2026 K.Noor Tools &middot; Powered by FFmpeg (LGPL/GPL)</div>
 </footer>
-<script>window.KNC_STR={"Convert {n} files to {f}": "Конвертировать файлы ({n}) в {f}", "Convert to {f}": "Конвертировать в {f}", "Auto (480 wide)": "Авто (ширина 480)", "Same as original": "Как в оригинале", "Waiting": "Ожидание", "Reading file…": "Чтение файла…", "Converting… ": "Конвертация… ", "Done → ": "Готово → ", "Failed: ": "Ошибка: ", "Stopped": "Остановлено", "Download": "Скачать", "Share": "Поделиться", "Remove": "Удалить", "Converting…": "Конвертация…", "Could not download engine (": "Не удалось скачать движок (", "Engine: loading ": "Движок: загрузка ", "Engine: loading…": "Движок: загрузка…", "Engine: ready": "Движок: готов", "Engine: failed": "Движок: ошибка", "The converter engine could not load. Check your internet connection and reload the page.": "Не удалось загрузить движок конвертера. Проверьте подключение к интернету и обновите страницу.", "This file has no sound to extract": "В этом файле нет звука для извлечения", "This file has no video": "В этом файле нет видео", "This file has no video. Choose an audio format instead.": "В этом файле нет видео. Выберите аудиоформат.", "Not a video or audio file, or the format is not supported": "Это не видео- или аудиофайл, или формат не поддерживается", "Conversion failed (code ": "Ошибка конвертации (код ", "Output is empty": "Результат пустой", "Start and end must look like 1:30 or 90": "Начало и конец должны быть в виде 1:30 или 90", "End must be after start": "Конец должен быть позже начала", "Plays everywhere": "Работает везде", "Web / Chrome": "Веб / Chrome", "Old players / TV": "Старые плееры / ТВ", "iTunes video": "Видео iTunes", "Flash video": "Flash-видео", "Basic phones": "Простые телефоны", "MPEG-TS stream": "Поток MPEG-TS", "Most common": "Самый популярный", "Uncompressed": "Без сжатия", "Lossless": "Без потерь", "Raw AAC": "Чистый AAC", "Small, clear": "Маленький, чистый", "Animated, no sound": "Анимация без звука", "Animated WebP": "Анимированный WebP"}</script><script type="module" src="../../app.js"></script>
+<script>window.KNC_STR={"Convert {n} files to {f}": "Конвертировать файлы ({n}) в {f}", "Convert to {f}": "Конвертировать в {f}", "Auto (480 wide)": "Авто (ширина 480)", "Same as original": "Как в оригинале", "Waiting": "Ожидание", "Reading file…": "Чтение файла…", "Converting… ": "Конвертация… ", "Done → ": "Готово → ", "Failed: ": "Ошибка: ", "Stopped": "Остановлено", "Download": "Скачать", "Share": "Поделиться", "Remove": "Удалить", "Converting…": "Конвертация…", "Could not download engine (": "Не удалось скачать движок (", "Engine: loading ": "Движок: загрузка ", "Engine: loading…": "Движок: загрузка…", "Engine: ready": "Движок: готов", "Engine: failed": "Движок: ошибка", "The converter engine could not load. Check your internet connection and reload the page.": "Не удалось загрузить движок конвертера. Проверьте подключение к интернету и обновите страницу.", "This file has no sound to extract": "В этом файле нет звука для извлечения", "This file has no video": "В этом файле нет видео", "This file has no video. Choose an audio format instead.": "В этом файле нет видео. Выберите аудиоформат.", "Not a video or audio file, or the format is not supported": "Это не видео- или аудиофайл, или формат не поддерживается", "Conversion failed (code ": "Ошибка конвертации (код ", "Output is empty": "Результат пустой", "Start and end must look like 1:30 or 90": "Начало и конец должны быть в виде 1:30 или 90", "End must be after start": "Конец должен быть позже начала", "Plays everywhere": "Работает везде", "Web / Chrome": "Веб / Chrome", "Old players / TV": "Старые плееры / ТВ", "iTunes video": "Видео iTunes", "Flash video": "Flash-видео", "Basic phones": "Простые телефоны", "MPEG-TS stream": "Поток MPEG-TS", "Most common": "Самый популярный", "Uncompressed": "Без сжатия", "Lossless": "Без потерь", "Raw AAC": "Чистый AAC", "Small, clear": "Маленький, чистый", "Animated, no sound": "Анимация без звука", "Animated WebP": "Анимированный WebP", "Play": "Смотреть", "Close": "Закрыть", "Link copied": "Ссылка скопирована"}</script><script type="module" src="../../app.js"></script>
 <!-- Cloudflare Web Analytics: cookie-free visit counts --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "2f0c1835a9ba43ebb4eb9e9190989ac2"}'></script>
 </body>
 </html>

@@ -64,6 +64,12 @@
   <div class="hero">
     <h1>Xóa âm thanh khỏi video</h1>
     <p class="lead">Xóa âm thanh khỏi video: tiếng ồn nền, nhạc hay giọng nói. Hình ảnh giữ nguyên hoàn toàn.</p>
+    <ul class="badges">
+      <li>Không cần tải hay cài đặt</li>
+      <li>Không cần đăng ký</li>
+      <li>Không có watermark</li>
+      <li>Miễn phí 100%</li>
+    </ul>
   </div>
 
   <section id="drop" class="drop" tabindex="0" role="button" aria-label="Chọn tệp video hoặc âm thanh">
@@ -126,6 +132,14 @@
     <ul id="queue" class="queue"></ul>
   </section>
 
+  <section id="shareTool" class="share-tool" hidden data-msg="Công cụ chuyển đổi video miễn phí, chạy ngay trên trình duyệt:">
+    <p>Dùng được chứ? Chia sẻ K.Noor Converter cho bạn bè đang cần.</p>
+    <div class="share-btns">
+      <a id="shareWa" class="btn wa small" href="https://wa.me/" target="_blank" rel="noopener">Chia sẻ qua WhatsApp</a>
+      <button id="shareCopy" class="btn ghost small" type="button">Sao chép liên kết</button>
+    </div>
+  </section>
+
   <p class="privacy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="m8.5 12 2.5 2.5 4.5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
   Tệp của bạn không bao giờ rời khỏi thiết bị. Mọi thứ được chuyển đổi ngay tại đây, không tải lên.</p>
   <p id="iosTip" class="tip" hidden>Để cài trên iPhone: chạm <b>Chia sẻ</b>, rồi <b>Thêm vào MH chính</b>.</p>
@@ -148,7 +162,7 @@
   </nav>
   <div>&copy; 2026 K.Noor Tools &middot; Powered by FFmpeg (LGPL/GPL)</div>
 </footer>
-<script>window.KNC_STR={"Convert {n} files to {f}": "Chuyển {n} tệp sang {f}", "Convert to {f}": "Chuyển sang {f}", "Auto (480 wide)": "Tự động (rộng 480)", "Same as original": "Giống bản gốc", "Waiting": "Đang chờ", "Reading file…": "Đang đọc tệp…", "Converting… ": "Đang chuyển đổi… ", "Done → ": "Xong → ", "Failed: ": "Lỗi: ", "Stopped": "Đã dừng", "Download": "Tải xuống", "Share": "Chia sẻ", "Remove": "Xóa", "Converting…": "Đang chuyển đổi…", "Could not download engine (": "Không tải được bộ máy (", "Engine: loading ": "Bộ máy: đang tải ", "Engine: loading…": "Bộ máy: đang tải…", "Engine: ready": "Bộ máy: sẵn sàng", "Engine: failed": "Bộ máy: lỗi", "The converter engine could not load. Check your internet connection and reload the page.": "Không tải được bộ máy chuyển đổi. Hãy kiểm tra kết nối internet và tải lại trang.", "This file has no sound to extract": "Tệp này không có âm thanh để tách", "This file has no video": "Tệp này không có video", "This file has no video. Choose an audio format instead.": "Tệp này không có video. Hãy chọn một định dạng âm thanh.", "Not a video or audio file, or the format is not supported": "Không phải tệp video hoặc âm thanh, hoặc định dạng không được hỗ trợ", "Conversion failed (code ": "Chuyển đổi thất bại (mã ", "Output is empty": "Kết quả trống", "Start and end must look like 1:30 or 90": "Bắt đầu và kết thúc phải có dạng 1:30 hoặc 90", "End must be after start": "Kết thúc phải sau bắt đầu", "Plays everywhere": "Phát mọi nơi", "Web / Chrome": "Web / Chrome", "Old players / TV": "Đầu phát cũ / TV", "iTunes video": "Video iTunes", "Flash video": "Video Flash", "Basic phones": "Điện thoại phổ thông", "MPEG-TS stream": "Luồng MPEG-TS", "Most common": "Phổ biến nhất", "Uncompressed": "Không nén", "Lossless": "Lossless", "Raw AAC": "AAC thuần", "Small, clear": "Nhỏ, rõ", "Animated, no sound": "Ảnh động, không tiếng", "Animated WebP": "WebP động"}</script><script type="module" src="../../app.js"></script>
+<script>window.KNC_STR={"Convert {n} files to {f}": "Chuyển {n} tệp sang {f}", "Convert to {f}": "Chuyển sang {f}", "Auto (480 wide)": "Tự động (rộng 480)", "Same as original": "Giống bản gốc", "Waiting": "Đang chờ", "Reading file…": "Đang đọc tệp…", "Converting… ": "Đang chuyển đổi… ", "Done → ": "Xong → ", "Failed: ": "Lỗi: ", "Stopped": "Đã dừng", "Download": "Tải xuống", "Share": "Chia sẻ", "Remove": "Xóa", "Converting…": "Đang chuyển đổi…", "Could not download engine (": "Không tải được bộ máy (", "Engine: loading ": "Bộ máy: đang tải ", "Engine: loading…": "Bộ máy: đang tải…", "Engine: ready": "Bộ máy: sẵn sàng", "Engine: failed": "Bộ máy: lỗi", "The converter engine could not load. Check your internet connection and reload the page.": "Không tải được bộ máy chuyển đổi. Hãy kiểm tra kết nối internet và tải lại trang.", "This file has no sound to extract": "Tệp này không có âm thanh để tách", "This file has no video": "Tệp này không có video", "This file has no video. Choose an audio format instead.": "Tệp này không có video. Hãy chọn một định dạng âm thanh.", "Not a video or audio file, or the format is not supported": "Không phải tệp video hoặc âm thanh, hoặc định dạng không được hỗ trợ", "Conversion failed (code ": "Chuyển đổi thất bại (mã ", "Output is empty": "Kết quả trống", "Start and end must look like 1:30 or 90": "Bắt đầu và kết thúc phải có dạng 1:30 hoặc 90", "End must be after start": "Kết thúc phải sau bắt đầu", "Plays everywhere": "Phát mọi nơi", "Web / Chrome": "Web / Chrome", "Old players / TV": "Đầu phát cũ / TV", "iTunes video": "Video iTunes", "Flash video": "Video Flash", "Basic phones": "Điện thoại phổ thông", "MPEG-TS stream": "Luồng MPEG-TS", "Most common": "Phổ biến nhất", "Uncompressed": "Không nén", "Lossless": "Lossless", "Raw AAC": "AAC thuần", "Small, clear": "Nhỏ, rõ", "Animated, no sound": "Ảnh động, không tiếng", "Animated WebP": "WebP động", "Play": "Phát", "Close": "Đóng", "Link copied": "Đã sao chép liên kết"}</script><script type="module" src="../../app.js"></script>
 <!-- Cloudflare Web Analytics: cookie-free visit counts --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "2f0c1835a9ba43ebb4eb9e9190989ac2"}'></script>
 </body>
 </html>

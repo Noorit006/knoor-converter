@@ -64,6 +64,12 @@
   <div class="hero">
     <h1>Converti WebM in MP4</h1>
     <p class="lead">Trasforma i video WebM di Chrome, registratori dello schermo e siti web in MP4 che funziona su iPhone, Windows e tutti gli editor.</p>
+    <ul class="badges">
+      <li>Niente download né installazione</li>
+      <li>Senza registrazione</li>
+      <li>Senza filigrana</li>
+      <li>100% gratis</li>
+    </ul>
   </div>
 
   <section id="drop" class="drop" tabindex="0" role="button" aria-label="Scegli file video o audio">
@@ -126,6 +132,14 @@
     <ul id="queue" class="queue"></ul>
   </section>
 
+  <section id="shareTool" class="share-tool" hidden data-msg="Convertitore video gratis, funziona nel browser:">
+    <p>Ha funzionato? Condividi K.Noor Converter con un amico che ne ha bisogno.</p>
+    <div class="share-btns">
+      <a id="shareWa" class="btn wa small" href="https://wa.me/" target="_blank" rel="noopener">Condividi su WhatsApp</a>
+      <button id="shareCopy" class="btn ghost small" type="button">Copia link</button>
+    </div>
+  </section>
+
   <p class="privacy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="m8.5 12 2.5 2.5 4.5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
   I tuoi file non lasciano mai il tuo dispositivo. Tutto viene convertito qui, senza caricare nulla.</p>
   <p id="iosTip" class="tip" hidden>Per installare su iPhone: tocca <b>Condividi</b>, poi <b>Aggiungi alla schermata Home</b>.</p>
@@ -148,7 +162,7 @@
   </nav>
   <div>&copy; 2026 K.Noor Tools &middot; Powered by FFmpeg (LGPL/GPL)</div>
 </footer>
-<script>window.KNC_STR={"Convert {n} files to {f}": "Converti {n} file in {f}", "Convert to {f}": "Converti in {f}", "Auto (480 wide)": "Automatico (480 di larghezza)", "Same as original": "Come l'originale", "Waiting": "In attesa", "Reading file…": "Lettura del file…", "Converting… ": "Conversione… ", "Done → ": "Fatto → ", "Failed: ": "Errore: ", "Stopped": "Interrotto", "Download": "Scarica", "Share": "Condividi", "Remove": "Rimuovi", "Converting…": "Conversione…", "Could not download engine (": "Impossibile scaricare il motore (", "Engine: loading ": "Motore: caricamento ", "Engine: loading…": "Motore: caricamento…", "Engine: ready": "Motore: pronto", "Engine: failed": "Motore: errore", "The converter engine could not load. Check your internet connection and reload the page.": "Impossibile caricare il motore di conversione. Controlla la connessione a internet e ricarica la pagina.", "This file has no sound to extract": "Questo file non ha audio da estrarre", "This file has no video": "Questo file non contiene video", "This file has no video. Choose an audio format instead.": "Questo file non contiene video. Scegli un formato audio.", "Not a video or audio file, or the format is not supported": "Non è un file video o audio, oppure il formato non è supportato", "Conversion failed (code ": "Conversione non riuscita (codice ", "Output is empty": "Il risultato è vuoto", "Start and end must look like 1:30 or 90": "Inizio e fine devono essere come 1:30 o 90", "End must be after start": "La fine deve essere dopo l'inizio", "Plays everywhere": "Funziona ovunque", "Web / Chrome": "Web / Chrome", "Old players / TV": "Vecchi lettori / TV", "iTunes video": "Video iTunes", "Flash video": "Video Flash", "Basic phones": "Telefoni semplici", "MPEG-TS stream": "Flusso MPEG-TS", "Most common": "Il più comune", "Uncompressed": "Non compresso", "Lossless": "Lossless", "Raw AAC": "AAC puro", "Small, clear": "Piccolo, chiaro", "Animated, no sound": "Animato, senza audio", "Animated WebP": "WebP animato"}</script><script type="module" src="../../app.js"></script>
+<script>window.KNC_STR={"Convert {n} files to {f}": "Converti {n} file in {f}", "Convert to {f}": "Converti in {f}", "Auto (480 wide)": "Automatico (480 di larghezza)", "Same as original": "Come l'originale", "Waiting": "In attesa", "Reading file…": "Lettura del file…", "Converting… ": "Conversione… ", "Done → ": "Fatto → ", "Failed: ": "Errore: ", "Stopped": "Interrotto", "Download": "Scarica", "Share": "Condividi", "Remove": "Rimuovi", "Converting…": "Conversione…", "Could not download engine (": "Impossibile scaricare il motore (", "Engine: loading ": "Motore: caricamento ", "Engine: loading…": "Motore: caricamento…", "Engine: ready": "Motore: pronto", "Engine: failed": "Motore: errore", "The converter engine could not load. Check your internet connection and reload the page.": "Impossibile caricare il motore di conversione. Controlla la connessione a internet e ricarica la pagina.", "This file has no sound to extract": "Questo file non ha audio da estrarre", "This file has no video": "Questo file non contiene video", "This file has no video. Choose an audio format instead.": "Questo file non contiene video. Scegli un formato audio.", "Not a video or audio file, or the format is not supported": "Non è un file video o audio, oppure il formato non è supportato", "Conversion failed (code ": "Conversione non riuscita (codice ", "Output is empty": "Il risultato è vuoto", "Start and end must look like 1:30 or 90": "Inizio e fine devono essere come 1:30 o 90", "End must be after start": "La fine deve essere dopo l'inizio", "Plays everywhere": "Funziona ovunque", "Web / Chrome": "Web / Chrome", "Old players / TV": "Vecchi lettori / TV", "iTunes video": "Video iTunes", "Flash video": "Video Flash", "Basic phones": "Telefoni semplici", "MPEG-TS stream": "Flusso MPEG-TS", "Most common": "Il più comune", "Uncompressed": "Non compresso", "Lossless": "Lossless", "Raw AAC": "AAC puro", "Small, clear": "Piccolo, chiaro", "Animated, no sound": "Animato, senza audio", "Animated WebP": "WebP animato", "Play": "Riproduci", "Close": "Chiudi", "Link copied": "Link copiato"}</script><script type="module" src="../../app.js"></script>
 <!-- Cloudflare Web Analytics: cookie-free visit counts --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "2f0c1835a9ba43ebb4eb9e9190989ac2"}'></script>
 </body>
 </html>

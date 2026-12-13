@@ -15,9 +15,14 @@ UI = {c: L[c].UI for c in LANG_ORDER}
 def prefix(lang):
     return "" if lang == "en" else lang + "/"
 
-def alts_for(path):
-    """Same page in every language: '' -> {'en': '', 'ar': 'ar', ...}; 'cut-video' -> {'en': 'cut-video', 'ar': 'ar/cut-video'}."""
-    return {c: (prefix(c) + path).rstrip("/") for c in LANG_ORDER}
+def alts_for(path, langs=None):
+    """Same page in every language: '' -> {'en': '', 'ar': 'ar', ...}; 'cut-video' -> {'en': 'cut-video', 'ar': 'ar/cut-video'}.
+    langs limits it to the languages that have the page (English-only pages pass ['en'])."""
+    return {c: (prefix(c) + path).rstrip("/") for c in (langs or LANG_ORDER)}
+
+def langs_of(slug):
+    """Languages that have a translation of a conversion page (English always)."""
+    return [c for c in LANG_ORDER if c == "en" or slug in L[c].PAGES]
 
 # ---------------- settings ----------------
 BASE_URL = "https://converter.knoortools.com/"   # final address of the site, ending in /
@@ -314,7 +319,66 @@ PAGES = [
      [("Which resolution should I choose?", "1080p for TVs and YouTube, 720p for phones and social media, 480p when the file must be very small."),
       ("Can I make a video bigger?", "The converter only makes videos smaller. Enlarging cannot add detail and only makes the file bigger.")],
      {"res": "720", "fast": "0", "how": "How to resize a video"}),
+    # ---- problem pages (added 2026-12-13, English only for now: not in the lang/*.py PAGES) ----
+    ("whatsapp-video-not-supported", "video", "mp4", "mp4", "Fix \"Video Format Not Supported\" on WhatsApp",
+     "WhatsApp Video Not Supported? Convert It to a Format WhatsApp Accepts",
+     "WhatsApp says the file format is not supported? Convert the video to MP4 (H.264 + AAC) that WhatsApp always accepts. Free, on your phone, no upload.",
+     "When WhatsApp refuses a video, the file is usually in a format it cannot send, such as HEVC, MKV or AVI. Convert it to a standard MP4 and send it again.",
+     [("Why does WhatsApp say the format is not supported?", "WhatsApp sends videos as MP4 with H.264 video and AAC sound. Files in MKV, AVI or WMV, iPhone HEVC videos and videos with unusual sound tracks are often refused. Converting to standard MP4 fixes this."),
+      ("It works now, but WhatsApp says the video is too big.", "Choose 480p and Small file before converting, or use the Compress Video for WhatsApp page, which has those settings ready.")],
+     {"res": "720", "fast": "0", "how": "How to make a video WhatsApp accepts"}),
+    ("video-not-playing-on-tv", "video", "mp4", "mp4", "Video Not Playing on TV? Convert It for Your TV",
+     "Video Not Playing on TV or USB? Convert to a TV-Friendly MP4 Free",
+     "TV says \"file not supported\" or plays no picture? Convert the video to MP4 with H.264 and AAC, the format almost every smart TV and USB player reads. Free, no upload.",
+     "Smart TVs and USB players only read a few formats. If your TV skips the file, shows no picture or plays no sound, convert it to a 1080p MP4 that TVs understand.",
+     [("Why won't my TV play the video from a USB stick?", "Most TVs need MP4 or MKV with H.264 video and AAC or MP3 sound. Videos in HEVC, AV1 or VP9, or with DTS sound, are often refused or play without sound or picture."),
+      ("Which resolution should I choose for an older TV?", "Full HD (1080p) works on almost every TV. For very old TVs and car screens choose 720p.")],
+     {"res": "1080", "fast": "0", "how": "How to convert a video for your TV"}),
+    ("no-sound-in-video", "video", "mp4", "mp4", "Fix No Sound in Video",
+     "No Sound in Video? Fix Silent MKV and MP4 Videos Free",
+     "Video plays but there is no sound on your phone, TV or browser? Convert the sound track to AAC, which every device can play. Free, private, no upload.",
+     "A video that plays without sound usually has an audio track your device cannot decode, such as AC3, E-AC3 or DTS. Converting it gives the video an AAC sound track that plays everywhere.",
+     [("Why does my video play without sound?", "Films and TV recordings often carry Dolby (AC3, E-AC3) or DTS sound. Many phones, browsers and TVs cannot decode these, so the picture plays in silence. AAC sound works on every device."),
+      ("Will this fix every silent video?", "It fixes videos whose sound is in an unsupported format. If the file has no audio track at all, there is no sound to recover.")],
+     {"fast": "0", "how": "How to fix a video with no sound"}),
+    ("video-for-powerpoint", "video", "mp4", "mp4", "Convert Video for PowerPoint",
+     "Video Won't Play in PowerPoint? Convert It to MP4 Free",
+     "Make any video play in PowerPoint: convert it to MP4 with H.264 video and AAC sound, the format Microsoft recommends. Free, no upload.",
+     "PowerPoint plays MP4 with H.264 video and AAC sound most reliably. Convert your video before inserting it and it will play in the presentation on any PC.",
+     [("Why won't my video play in PowerPoint?", "PowerPoint relies on the video codecs installed in Windows or macOS. MKV, FLV, WebM, HEVC and old AVI files often fail. MP4 with H.264 and AAC plays on every computer."),
+      ("How do I keep the presentation file small?", "Choose 720p and Medium quality. The video is stored inside the .pptx file, so a smaller video means a smaller presentation.")],
+     {"res": "1080", "fast": "0", "how": "How to convert a video for PowerPoint"}),
+    ("compress-video-for-discord", "video", "mp4", "mp4", "Compress Video for Discord",
+     "Compress Video for Discord - Fit the Upload Limit Free",
+     "Make a video small enough to upload to Discord without Nitro. Free, private, and the video never leaves your device.",
+     "Discord only lets free accounts upload small files. Shrink your clip here so it fits, then drop it straight into the chat.",
+     [("What is Discord's upload limit?", "Free accounts have a small limit (10 MB at the time of writing); Nitro allows much bigger files. Check the size shown after converting before you upload."),
+      ("My clip is still too big for Discord.", "Choose 360p, or cut the clip to the part you want with the start and end times in More options. Shorter clips shrink the most.")],
+     {"quality": "small", "res": "480", "fast": "0", "how": "How to compress a video for Discord"}),
+    ("video-for-instagram", "video", "mp4", "mp4", "Convert Video for Instagram Reels",
+     "Convert Video for Instagram Reels and Stories - MP4 1080p Free",
+     "Convert any video to the MP4 format Instagram likes best: H.264, AAC sound, 1080p. Free, works on your phone, no upload.",
+     "Instagram works best with MP4 videos in H.264 and AAC at 1080p. Convert your clip before posting so Reels and Stories upload without errors.",
+     [("Why does Instagram fail to upload my video?", "Instagram can refuse files in MKV, AVI or HEVC, or videos with unusual sound. A 1080p MP4 with H.264 and AAC uploads reliably."),
+      ("Does the converter make my video 9:16?", "No. It keeps the shape of your video. If you need a vertical crop, adjust it in Instagram's editor after uploading.")],
+     {"quality": "high", "res": "1080", "fast": "0", "how": "How to convert a video for Instagram"}),
+    ("extract-audio-from-video", "video", "mp3", "mp3", "Extract Audio from Video",
+     "Extract Audio from Video - Save the Sound as MP3 Free",
+     "Extract the audio from any video and save it as MP3, M4A or WAV. Free, works on phone and PC, and your video is never uploaded.",
+     "Save only the sound of a video: a song, a speech, a lecture or a voice message. Choose MP3 for listening, M4A to keep the original quality, or WAV for editing.",
+     [("Which audio format should I choose?", "MP3 plays everywhere. M4A often keeps the original sound exactly, because many videos already contain AAC audio. WAV is best when you will edit the sound."),
+      ("Can I extract only part of the audio?", "Yes. Open More options and set a start and end time, for example 2:10 to 4:30.")],
+     {"how": "How to extract audio from a video"}),
+    ("video-not-playing-on-android", "video", "mp4", "mp4", "Video Not Playing on Android? Fix It",
+     "Video Not Playing on Android? Convert It to MP4 Free",
+     "Android phone says it can't play this video? Convert it to MP4 with H.264, which every Android phone plays. Free, in your browser, no upload.",
+     "Some Android phones cannot play iPhone HEVC videos, MKV films or old AVI files. Convert the video here, on the same phone, into an MP4 that plays in any gallery app.",
+     [("Why can't my Android phone play this video?", "Cheaper and older Android phones often lack HEVC (H.265) support, and some gallery apps do not open MKV, AVI or WMV files. MP4 with H.264 works on every Android phone."),
+      ("Can I convert it on the phone itself?", "Yes. Open this page in Chrome on the phone, tap the box to choose the video and press Convert. Nothing is uploaded.")],
+     {"fast": "0", "how": "How to fix a video that won't play on Android"}),
 ]
+PROBLEMS = {"whatsapp-video-not-supported", "video-not-playing-on-tv", "no-sound-in-video", "video-for-powerpoint",
+            "compress-video-for-discord", "video-for-instagram", "extract-audio-from-video", "video-not-playing-on-android"}
 
 GENERIC_FAQ = [
     ("Is K.Noor Converter free?", "Yes, completely free, with no sign-up, no watermark and no daily limit."),
@@ -419,13 +483,13 @@ def page(path, *, title, desc, main, ld=(), body_attrs="", app=False, lang="en",
     home = root + prefix(lang)
     canonical = url_of(path)
     if alts:
-        hreflang = "\n".join(f'<link rel="alternate" hreflang="{c}" href="{url_of(alts[c])}">' for c in LANG_ORDER) + \
+        hreflang = "\n".join(f'<link rel="alternate" hreflang="{c}" href="{url_of(alts[c])}">' for c in LANG_ORDER if c in alts) + \
                    f'\n<link rel="alternate" hreflang="x-default" href="{url_of(alts["en"])}">'
     else:
         hreflang = ""
     items = []
     for c in LANG_ORDER:
-        target = alts[c] if alts else prefix(c).rstrip("/")
+        target = alts.get(c, prefix(c).rstrip("/")) if alts else prefix(c).rstrip("/")
         href = root + (target + "/" if target else "")
         cur = ' aria-current="true"' if c == lang else ""
         items.append(f'<a href="{href}" hreflang="{c}" lang="{c}"{cur}>{L[c].NAME}</a>')
@@ -472,7 +536,7 @@ def h1_of(p, lang):
 
 def related(slug, src, dst, n=8, lang="en"):
     """Links to other converters, preferring the same source or target."""
-    others = [p for p in PAGES if p[0] != slug]
+    others = [p for p in PAGES if p[0] != slug and (lang == "en" or p[0] in L[lang].PAGES)]
     others.sort(key=lambda p: (not (p[1] == src or p[2] == dst), PAGES.index(p)))
     return '<section class="content"><h2>' + UI[lang]["more_conv"] + '</h2><div class="links">' + "".join(
         f'<a href="{{{{home}}}}{p[0]}/">{e(h1_of(p, lang))}</a>' for p in others[:n]) + "</div></section>"
@@ -508,6 +572,9 @@ def build():
             + '<section class="content"><h2>Popular converters</h2><div class="links">'
             + "".join(f'<a href="{{{{root}}}}{p[0]}/">{e(p[4])}</a>' for p in PAGES[:16])
             + f'<a href="{{{{root}}}}converters/"><b>All converters &rarr;</b></a></div></section>'
+            + '<section class="content"><h2>Fix a video problem</h2><div class="links">'
+            + "".join(f'<a href="{{{{root}}}}{p[0]}/">{e(p[4])}</a>' for p in PAGES if p[0] in PROBLEMS)
+            + '</div></section>'
             + '<section class="content cols3">'
               '<div><h3>Private by design</h3><p>Your videos are converted inside your own browser. Nothing is uploaded, so private family videos and work files stay on your device.</p></div>'
               '<div><h3>Every common format</h3><p>Convert between 12 video formats and 8 audio formats, pull the sound out of a video, or turn a clip into a GIF.</p></div>'
@@ -543,11 +610,11 @@ def build():
                 + ad("top") + steps(src_name, dst, how) + about_formats(src, dst) + ad("content")
                 + faq_html(items) + related(slug, src, dst))
         url = BASE_URL + slug + "/"
-        urls.append(page(slug, title=title, desc=desc, main=main, app=True, body_attrs=attrs, alts=alts_for(slug),
+        urls.append(page(slug, title=title, desc=desc, main=main, app=True, body_attrs=attrs, alts=alts_for(slug, langs_of(slug)),
                          ld=[app_ld(h1, desc, url), faq_ld(items), crumbs_ld([("Converter", BASE_URL), (h1, url)])]))
 
         # translated versions
-        for c in LANG_ORDER[1:]:
+        for c in langs_of(slug)[1:]:
             a = L[c].PAGES[slug]
             a_h1, a_title, a_desc, a_lead, a_faqs = a[:5]
             a_how = a[5] if len(a) > 5 else None
@@ -560,18 +627,19 @@ def build():
                     + faq_html(a_items, c) + related(slug, src, dst, lang=c))
             a_url = url_of(prefix(c) + slug)
             urls.append(page(prefix(c) + slug, title=a_title, desc=a_desc, main=main, app=True, body_attrs=attrs, lang=c,
-                             alts=alts_for(slug),
+                             alts=alts_for(slug, langs_of(slug)),
                              ld=[app_ld(a_h1, a_desc, a_url, c), faq_ld(a_items),
                                  crumbs_ld([(t["crumb"], url_of(c)), (a_h1, a_url)])]))
 
     # all converters
     TOOLS = ("video-compressor", "compress-video-for-whatsapp", "compress-video-for-email", "cut-video", "resize-video", "remove-audio-from-video")
-    conv = [p for p in PAGES if p[0] not in TOOLS]
+    conv = [p for p in PAGES if p[0] not in TOOLS and p[0] not in PROBLEMS]
     groups = [("Convert to MP4", [p for p in conv if p[2] == "mp4"]),
               ("Convert video to other formats", [p for p in conv if p[2] in ("webm", "avi", "mov", "mkv")]),
               ("Audio and MP3", [p for p in conv if p[2] in ("mp3", "wav", "m4a")]),
               ("GIF", [p for p in conv if p[2] == "gif"]),
-              ("Video tools", [p for p in PAGES if p[0] in TOOLS])]
+              ("Video tools", [p for p in PAGES if p[0] in TOOLS]),
+              ("Fix a video problem", [p for p in PAGES if p[0] in PROBLEMS])]
     main = ('<div class="hero"><h1>All converters</h1><p class="lead">Every converter uses the same private engine: pick the one that matches your files, or use the main converter and choose any format.</p></div>'
             + "".join(f'<section class="content"><h2>{e(g)}</h2><div class="links">' + "".join(
                 f'<a href="{{{{root}}}}{p[0]}/">{e(p[4])}</a>' for p in ps) + "</div></section>" for g, ps in groups))
@@ -581,7 +649,7 @@ def build():
         H, t = L[c].HOME, UI[c]
         main = (f'<div class="hero"><h1>{t["all_conv"]}</h1><p class="lead">{e(H["conv_lead"])}</p></div>'
                 + "".join(f'<section class="content"><h2>{e(g)}</h2><div class="links">' + "".join(
-                    f'<a href="{{{{home}}}}{p[0]}/">{e(h1_of(p, c))}</a>' for p in ps) + "</div></section>"
+                    f'<a href="{{{{home}}}}{p[0]}/">{e(h1_of(p, c))}</a>' for p in ps if p[0] in L[c].PAGES) + "</div></section>"
                     for g, (_, ps) in zip(H["groups"], groups)))
         urls.append(page(c + "/converters", title=H["conv_title"], desc=H["conv_desc"], main=main,
                          lang=c, alts=alts_for("converters")))

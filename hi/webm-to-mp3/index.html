@@ -64,6 +64,12 @@
   <div class="hero">
     <h1>WebM को MP3 में कन्वर्ट करें</h1>
     <p class="lead">WebM वीडियो और ब्राउज़र रिकॉर्डिंग की आवाज़ ऐसी MP3 में निकालें जो हर जगह चले।</p>
+    <ul class="badges">
+      <li>न डाउनलोड, न इंस्टॉल</li>
+      <li>साइन-अप की ज़रूरत नहीं</li>
+      <li>कोई वॉटरमार्क नहीं</li>
+      <li>100% फ़्री</li>
+    </ul>
   </div>
 
   <section id="drop" class="drop" tabindex="0" role="button" aria-label="वीडियो या ऑडियो फ़ाइलें चुनें">
@@ -126,6 +132,14 @@
     <ul id="queue" class="queue"></ul>
   </section>
 
+  <section id="shareTool" class="share-tool" hidden data-msg="फ़्री वीडियो कन्वर्टर, सीधे ब्राउज़र में चलता है:">
+    <p>काम हो गया? K.Noor Converter उस दोस्त को भेजें जिसे इसकी ज़रूरत है।</p>
+    <div class="share-btns">
+      <a id="shareWa" class="btn wa small" href="https://wa.me/" target="_blank" rel="noopener">WhatsApp पर शेयर करें</a>
+      <button id="shareCopy" class="btn ghost small" type="button">लिंक कॉपी करें</button>
+    </div>
+  </section>
+
   <p class="privacy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="m8.5 12 2.5 2.5 4.5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
   आपकी फ़ाइलें कभी आपके डिवाइस से बाहर नहीं जातीं। सब कुछ यहीं कन्वर्ट होता है, कुछ भी अपलोड नहीं होता।</p>
   <p id="iosTip" class="tip" hidden>iPhone पर इंस्टॉल करने के लिए: <b>शेयर</b> पर टैप करें, फिर <b>होम स्क्रीन में जोड़ें</b>।</p>
@@ -148,7 +162,7 @@
   </nav>
   <div>&copy; 2026 K.Noor Tools &middot; Powered by FFmpeg (LGPL/GPL)</div>
 </footer>
-<script>window.KNC_STR={"Convert {n} files to {f}": "{n} फ़ाइलें {f} में कन्वर्ट करें", "Convert to {f}": "{f} में कन्वर्ट करें", "Auto (480 wide)": "ऑटो (480 चौड़ाई)", "Same as original": "ओरिजिनल जैसा", "Waiting": "इंतज़ार में", "Reading file…": "फ़ाइल पढ़ी जा रही है…", "Converting… ": "कन्वर्ट हो रहा है… ", "Done → ": "पूरा → ", "Failed: ": "फ़ेल: ", "Stopped": "रोक दिया गया", "Download": "डाउनलोड", "Share": "शेयर", "Remove": "हटाएँ", "Converting…": "कन्वर्ट हो रहा है…", "Could not download engine (": "इंजन डाउनलोड नहीं हो सका (", "Engine: loading ": "इंजन: लोड हो रहा है ", "Engine: loading…": "इंजन: लोड हो रहा है…", "Engine: ready": "इंजन: तैयार", "Engine: failed": "इंजन: फ़ेल", "The converter engine could not load. Check your internet connection and reload the page.": "कन्वर्टर इंजन लोड नहीं हो सका। अपना इंटरनेट कनेक्शन चेक करें और पेज दोबारा लोड करें।", "This file has no sound to extract": "इस फ़ाइल में निकालने के लिए कोई आवाज़ नहीं है", "This file has no video": "इस फ़ाइल में वीडियो नहीं है", "This file has no video. Choose an audio format instead.": "इस फ़ाइल में वीडियो नहीं है। इसकी जगह कोई ऑडियो फ़ॉर्मेट चुनें।", "Not a video or audio file, or the format is not supported": "यह वीडियो या ऑडियो फ़ाइल नहीं है, या फ़ॉर्मेट सपोर्ट नहीं होता", "Conversion failed (code ": "कन्वर्शन फ़ेल हो गया (कोड ", "Output is empty": "नतीजा ख़ाली है", "Start and end must look like 1:30 or 90": "शुरू और अंत 1:30 या 90 जैसे होने चाहिए", "End must be after start": "अंत, शुरू के बाद होना चाहिए", "Plays everywhere": "हर जगह चलता है", "Web / Chrome": "वेब / Chrome", "Old players / TV": "पुराने प्लेयर / टीवी", "iTunes video": "iTunes वीडियो", "Flash video": "Flash वीडियो", "Basic phones": "साधारण फ़ोन", "MPEG-TS stream": "MPEG-TS स्ट्रीम", "Most common": "सबसे आम", "Uncompressed": "बिना कंप्रेशन", "Lossless": "बिना नुक़सान", "Raw AAC": "रॉ AAC", "Small, clear": "छोटा, साफ़", "Animated, no sound": "एनिमेटेड, बिना आवाज़", "Animated WebP": "एनिमेटेड WebP"}</script><script type="module" src="../../app.js"></script>
+<script>window.KNC_STR={"Convert {n} files to {f}": "{n} फ़ाइलें {f} में कन्वर्ट करें", "Convert to {f}": "{f} में कन्वर्ट करें", "Auto (480 wide)": "ऑटो (480 चौड़ाई)", "Same as original": "ओरिजिनल जैसा", "Waiting": "इंतज़ार में", "Reading file…": "फ़ाइल पढ़ी जा रही है…", "Converting… ": "कन्वर्ट हो रहा है… ", "Done → ": "पूरा → ", "Failed: ": "फ़ेल: ", "Stopped": "रोक दिया गया", "Download": "डाउनलोड", "Share": "शेयर", "Remove": "हटाएँ", "Converting…": "कन्वर्ट हो रहा है…", "Could not download engine (": "इंजन डाउनलोड नहीं हो सका (", "Engine: loading ": "इंजन: लोड हो रहा है ", "Engine: loading…": "इंजन: लोड हो रहा है…", "Engine: ready": "इंजन: तैयार", "Engine: failed": "इंजन: फ़ेल", "The converter engine could not load. Check your internet connection and reload the page.": "कन्वर्टर इंजन लोड नहीं हो सका। अपना इंटरनेट कनेक्शन चेक करें और पेज दोबारा लोड करें।", "This file has no sound to extract": "इस फ़ाइल में निकालने के लिए कोई आवाज़ नहीं है", "This file has no video": "इस फ़ाइल में वीडियो नहीं है", "This file has no video. Choose an audio format instead.": "इस फ़ाइल में वीडियो नहीं है। इसकी जगह कोई ऑडियो फ़ॉर्मेट चुनें।", "Not a video or audio file, or the format is not supported": "यह वीडियो या ऑडियो फ़ाइल नहीं है, या फ़ॉर्मेट सपोर्ट नहीं होता", "Conversion failed (code ": "कन्वर्शन फ़ेल हो गया (कोड ", "Output is empty": "नतीजा ख़ाली है", "Start and end must look like 1:30 or 90": "शुरू और अंत 1:30 या 90 जैसे होने चाहिए", "End must be after start": "अंत, शुरू के बाद होना चाहिए", "Plays everywhere": "हर जगह चलता है", "Web / Chrome": "वेब / Chrome", "Old players / TV": "पुराने प्लेयर / टीवी", "iTunes video": "iTunes वीडियो", "Flash video": "Flash वीडियो", "Basic phones": "साधारण फ़ोन", "MPEG-TS stream": "MPEG-TS स्ट्रीम", "Most common": "सबसे आम", "Uncompressed": "बिना कंप्रेशन", "Lossless": "बिना नुक़सान", "Raw AAC": "रॉ AAC", "Small, clear": "छोटा, साफ़", "Animated, no sound": "एनिमेटेड, बिना आवाज़", "Animated WebP": "एनिमेटेड WebP", "Play": "चलाएँ", "Close": "बंद करें", "Link copied": "लिंक कॉपी हो गया"}</script><script type="module" src="../../app.js"></script>
 <!-- Cloudflare Web Analytics: cookie-free visit counts --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "2f0c1835a9ba43ebb4eb9e9190989ac2"}'></script>
 </body>
 </html>

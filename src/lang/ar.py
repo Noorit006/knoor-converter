@@ -449,3 +449,19 @@ JS = {'Convert {n} files to {f}': 'حوّل {n} ملفات إلى {f}',
  'Animated, no sound': 'متحركة، بدون صوت',
  'Animated WebP': 'WebP متحركة'}
 
+# added 2026-12-13: no-install badges, share-the-tool card
+UI.update({
+ "b_install": "بدون تنزيل أو تثبيت",
+ "b_signup": "بدون تسجيل",
+ "b_mark": "بدون علامة مائية",
+ "b_free": "مجاني 100%",
+ "share_title": "هل نجح الأمر؟ شارك K.Noor Converter مع صديق يحتاجه.",
+ "share_wa": "شارك عبر واتساب",
+ "share_copy": "نسخ الرابط",
+ "share_msg": "محوّل فيديو مجاني يعمل مباشرة في المتصفح:"
+})
+JS.update({
+ "Play": "تشغيل",
+ "Close": "إغلاق",
+ "Link copied": "تم نسخ الرابط"
+})

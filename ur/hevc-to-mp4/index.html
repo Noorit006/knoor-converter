@@ -64,6 +64,12 @@
   <div class="hero">
     <h1>HEVC کو MP4 میں تبدیل کریں (H.265 سے H.264)</h1>
     <p class="lead">H.265 (HEVC) ویڈیوز کو H.264 والے MP4 میں تبدیل کریں، جو سب سے زیادہ چلنے والا کوڈیک ہے، پرانے کمپیوٹر، ٹی وی اور ایڈیٹرز کے لیے۔</p>
+    <ul class="badges">
+      <li>نہ ڈاؤن لوڈ، نہ انسٹال</li>
+      <li>سائن اپ کی ضرورت نہیں</li>
+      <li>کوئی واٹر مارک نہیں</li>
+      <li>100% مفت</li>
+    </ul>
   </div>
 
   <section id="drop" class="drop" tabindex="0" role="button" aria-label="ویڈیو یا آڈیو فائلیں منتخب کریں">
@@ -126,6 +132,14 @@
     <ul id="queue" class="queue"></ul>
   </section>
 
+  <section id="shareTool" class="share-tool" hidden data-msg="مفت ویڈیو کنورٹر، سیدھا براؤزر میں چلتا ہے:">
+    <p>کام ہو گیا؟ K.Noor Converter کسی ایسے دوست کو بھیجیں جسے اس کی ضرورت ہو۔</p>
+    <div class="share-btns">
+      <a id="shareWa" class="btn wa small" href="https://wa.me/" target="_blank" rel="noopener">واٹس ایپ پر شیئر کریں</a>
+      <button id="shareCopy" class="btn ghost small" type="button">لنک کاپی کریں</button>
+    </div>
+  </section>
+
   <p class="privacy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="m8.5 12 2.5 2.5 4.5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
   آپ کی فائلیں کبھی آپ کے ڈیوائس سے باہر نہیں جاتیں۔ سب کچھ یہیں تبدیل ہوتا ہے، کچھ بھی اپ لوڈ نہیں ہوتا۔</p>
   <p id="iosTip" class="tip" hidden>iPhone پر انسٹال کرنے کے لیے: <b>شیئر</b> پر ٹیپ کریں، پھر <b>ہوم اسکرین میں شامل کریں</b>۔</p>
@@ -148,7 +162,7 @@
   </nav>
   <div>&copy; 2026 K.Noor Tools &middot; Powered by FFmpeg (LGPL/GPL)</div>
 </footer>
-<script>window.KNC_STR={"Convert {n} files to {f}": "{n} فائلیں {f} میں تبدیل کریں", "Convert to {f}": "{f} میں تبدیل کریں", "Auto (480 wide)": "خودکار (480 چوڑائی)", "Same as original": "اصل جیسا", "Waiting": "انتظار میں", "Reading file…": "فائل پڑھی جا رہی ہے…", "Converting… ": "تبدیل ہو رہا ہے… ", "Done → ": "مکمل ← ", "Failed: ": "ناکام: ", "Stopped": "روک دیا گیا", "Download": "ڈاؤن لوڈ", "Share": "شیئر", "Remove": "ہٹائیں", "Converting…": "تبدیل ہو رہا ہے…", "Could not download engine (": "انجن ڈاؤن لوڈ نہیں ہو سکا (", "Engine: loading ": "انجن: لوڈ ہو رہا ہے ", "Engine: loading…": "انجن: لوڈ ہو رہا ہے…", "Engine: ready": "انجن: تیار", "Engine: failed": "انجن: ناکام", "The converter engine could not load. Check your internet connection and reload the page.": "کنورٹر انجن لوڈ نہیں ہو سکا۔ اپنا انٹرنیٹ کنکشن چیک کریں اور صفحہ دوبارہ لوڈ کریں۔", "This file has no sound to extract": "اس فائل میں نکالنے کے لیے کوئی آواز نہیں", "This file has no video": "اس فائل میں ویڈیو نہیں ہے", "This file has no video. Choose an audio format instead.": "اس فائل میں ویڈیو نہیں ہے۔ اس کی بجائے کوئی آڈیو فارمیٹ چنیں۔", "Not a video or audio file, or the format is not supported": "یہ ویڈیو یا آڈیو فائل نہیں، یا فارمیٹ سپورٹ نہیں ہوتا", "Conversion failed (code ": "تبدیلی ناکام ہو گئی (کوڈ ", "Output is empty": "نتیجہ خالی ہے", "Start and end must look like 1:30 or 90": "شروع اور اختتام 1:30 یا 90 کی طرح ہونے چاہییں", "End must be after start": "اختتام، شروع کے بعد ہونا چاہیے", "Plays everywhere": "ہر جگہ چلتا ہے", "Web / Chrome": "ویب / Chrome", "Old players / TV": "پرانے پلیئر / ٹی وی", "iTunes video": "iTunes ویڈیو", "Flash video": "Flash ویڈیو", "Basic phones": "سادہ فون", "MPEG-TS stream": "MPEG-TS اسٹریم", "Most common": "سب سے عام", "Uncompressed": "بغیر کمپریشن", "Lossless": "بغیر نقصان", "Raw AAC": "خالص AAC", "Small, clear": "چھوٹا، صاف", "Animated, no sound": "متحرک، بغیر آواز", "Animated WebP": "متحرک WebP"}</script><script type="module" src="../../app.js"></script>
+<script>window.KNC_STR={"Convert {n} files to {f}": "{n} فائلیں {f} میں تبدیل کریں", "Convert to {f}": "{f} میں تبدیل کریں", "Auto (480 wide)": "خودکار (480 چوڑائی)", "Same as original": "اصل جیسا", "Waiting": "انتظار میں", "Reading file…": "فائل پڑھی جا رہی ہے…", "Converting… ": "تبدیل ہو رہا ہے… ", "Done → ": "مکمل ← ", "Failed: ": "ناکام: ", "Stopped": "روک دیا گیا", "Download": "ڈاؤن لوڈ", "Share": "شیئر", "Remove": "ہٹائیں", "Converting…": "تبدیل ہو رہا ہے…", "Could not download engine (": "انجن ڈاؤن لوڈ نہیں ہو سکا (", "Engine: loading ": "انجن: لوڈ ہو رہا ہے ", "Engine: loading…": "انجن: لوڈ ہو رہا ہے…", "Engine: ready": "انجن: تیار", "Engine: failed": "انجن: ناکام", "The converter engine could not load. Check your internet connection and reload the page.": "کنورٹر انجن لوڈ نہیں ہو سکا۔ اپنا انٹرنیٹ کنکشن چیک کریں اور صفحہ دوبارہ لوڈ کریں۔", "This file has no sound to extract": "اس فائل میں نکالنے کے لیے کوئی آواز نہیں", "This file has no video": "اس فائل میں ویڈیو نہیں ہے", "This file has no video. Choose an audio format instead.": "اس فائل میں ویڈیو نہیں ہے۔ اس کی بجائے کوئی آڈیو فارمیٹ چنیں۔", "Not a video or audio file, or the format is not supported": "یہ ویڈیو یا آڈیو فائل نہیں، یا فارمیٹ سپورٹ نہیں ہوتا", "Conversion failed (code ": "تبدیلی ناکام ہو گئی (کوڈ ", "Output is empty": "نتیجہ خالی ہے", "Start and end must look like 1:30 or 90": "شروع اور اختتام 1:30 یا 90 کی طرح ہونے چاہییں", "End must be after start": "اختتام، شروع کے بعد ہونا چاہیے", "Plays everywhere": "ہر جگہ چلتا ہے", "Web / Chrome": "ویب / Chrome", "Old players / TV": "پرانے پلیئر / ٹی وی", "iTunes video": "iTunes ویڈیو", "Flash video": "Flash ویڈیو", "Basic phones": "سادہ فون", "MPEG-TS stream": "MPEG-TS اسٹریم", "Most common": "سب سے عام", "Uncompressed": "بغیر کمپریشن", "Lossless": "بغیر نقصان", "Raw AAC": "خالص AAC", "Small, clear": "چھوٹا، صاف", "Animated, no sound": "متحرک، بغیر آواز", "Animated WebP": "متحرک WebP", "Play": "چلائیں", "Close": "بند کریں", "Link copied": "لنک کاپی ہو گیا"}</script><script type="module" src="../../app.js"></script>
 <!-- Cloudflare Web Analytics: cookie-free visit counts --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "2f0c1835a9ba43ebb4eb9e9190989ac2"}'></script>
 </body>
 </html>

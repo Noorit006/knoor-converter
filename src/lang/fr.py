@@ -336,3 +336,20 @@ JS = {
     "Animated, no sound": "Animé, sans son",
     "Animated WebP": "WebP animé",
 }
+
+# added 2026-12-13: no-install badges, share-the-tool card
+UI.update({
+ "b_install": "Aucun téléchargement ni installation",
+ "b_signup": "Sans inscription",
+ "b_mark": "Sans filigrane",
+ "b_free": "100 % gratuit",
+ "share_title": "Ça a marché ? Partagez K.Noor Converter avec un ami qui en a besoin.",
+ "share_wa": "Partager sur WhatsApp",
+ "share_copy": "Copier le lien",
+ "share_msg": "Convertisseur vidéo gratuit, directement dans le navigateur :"
+})
+JS.update({
+ "Play": "Lire",
+ "Close": "Fermer",
+ "Link copied": "Lien copié"
+})
