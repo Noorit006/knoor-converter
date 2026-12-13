@@ -353,3 +353,4 @@ JS.update({
  "Close": "Tutup",
  "Link copied": "Tautan disalin"
 })
+UI.update({"fix_problem": "Atasi masalah video"})

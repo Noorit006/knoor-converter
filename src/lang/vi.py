@@ -353,3 +353,4 @@ JS.update({
  "Close": "Đóng",
  "Link copied": "Đã sao chép liên kết"
 })
+UI.update({"fix_problem": "Khắc phục sự cố video"})

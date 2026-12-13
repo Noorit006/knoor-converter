@@ -353,3 +353,4 @@ JS.update({
  "Close": "Schließen",
  "Link copied": "Link kopiert"
 })
+UI.update({"fix_problem": "Videoproblem lösen"})

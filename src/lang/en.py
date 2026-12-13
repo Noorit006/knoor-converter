@@ -71,3 +71,4 @@ UI.update({
  "share_copy": "Copy link",
  "share_msg": "Free video converter that works right in your browser:"
 })
+UI.update({"fix_problem": "Fix a video problem"})

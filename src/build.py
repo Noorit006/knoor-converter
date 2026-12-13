@@ -541,6 +541,14 @@ def related(slug, src, dst, n=8, lang="en"):
     return '<section class="content"><h2>' + UI[lang]["more_conv"] + '</h2><div class="links">' + "".join(
         f'<a href="{{{{home}}}}{p[0]}/">{e(h1_of(p, lang))}</a>' for p in others[:n]) + "</div></section>"
 
+def problems_block(lang):
+    """Links to the 'fix a video problem' pages that exist in this language."""
+    ps = [p for p in PAGES if p[0] in PROBLEMS and (lang == "en" or p[0] in L[lang].PAGES)]
+    if not ps:
+        return ""
+    return ('<section class="content"><h2>' + UI[lang]["fix_problem"] + '</h2><div class="links">'
+            + "".join(f'<a href="{{{{home}}}}{p[0]}/">{e(h1_of(p, lang))}</a>' for p in ps) + "</div></section>")
+
 def steps(src_name, dst, heading=None, lang="en"):
     t = UI[lang]
     dname = F[dst][0]
@@ -572,9 +580,7 @@ def build():
             + '<section class="content"><h2>Popular converters</h2><div class="links">'
             + "".join(f'<a href="{{{{root}}}}{p[0]}/">{e(p[4])}</a>' for p in PAGES[:16])
             + f'<a href="{{{{root}}}}converters/"><b>All converters &rarr;</b></a></div></section>'
-            + '<section class="content"><h2>Fix a video problem</h2><div class="links">'
-            + "".join(f'<a href="{{{{root}}}}{p[0]}/">{e(p[4])}</a>' for p in PAGES if p[0] in PROBLEMS)
-            + '</div></section>'
+            + problems_block("en")
             + '<section class="content cols3">'
               '<div><h3>Private by design</h3><p>Your videos are converted inside your own browser. Nothing is uploaded, so private family videos and work files stay on your device.</p></div>'
               '<div><h3>Every common format</h3><p>Convert between 12 video formats and 8 audio formats, pull the sound out of a video, or turn a clip into a GIF.</p></div>'
@@ -591,6 +597,7 @@ def build():
                 + '<section class="content"><h2>' + t["popular"] + '</h2><div class="links">'
                 + "".join(f'<a href="{{{{home}}}}{p[0]}/">{e(h1_of(p, c))}</a>' for p in PAGES[:16])
                 + f'<a href="{{{{home}}}}converters/"><b>{t["all_conv_link"]}</b></a></div></section>'
+                + problems_block(c)
                 + '<section class="content cols3">' + "".join(f"<div><h3>{e(a)}</h3><p>{e(b)}</p></div>" for a, b in H["cols"]) + "</section>"
                 + ad("content") + faq_html(l_faq, c))
         urls.append(page(c, title=H["title"], desc=H["desc"], main=main, app=True, lang=c, alts=alts_for(""),
@@ -650,7 +657,7 @@ def build():
         main = (f'<div class="hero"><h1>{t["all_conv"]}</h1><p class="lead">{e(H["conv_lead"])}</p></div>'
                 + "".join(f'<section class="content"><h2>{e(g)}</h2><div class="links">' + "".join(
                     f'<a href="{{{{home}}}}{p[0]}/">{e(h1_of(p, c))}</a>' for p in ps if p[0] in L[c].PAGES) + "</div></section>"
-                    for g, (_, ps) in zip(H["groups"], groups)))
+                    for g, (_, ps) in zip(H["groups"], groups)) + problems_block(c))
         urls.append(page(c + "/converters", title=H["conv_title"], desc=H["conv_desc"], main=main,
                          lang=c, alts=alts_for("converters")))
 

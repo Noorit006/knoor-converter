@@ -353,3 +353,4 @@ JS.update({
  "Close": "Kapat",
  "Link copied": "Bağlantı kopyalandı"
 })
+UI.update({"fix_problem": "Video sorununu çöz"})

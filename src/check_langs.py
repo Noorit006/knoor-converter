@@ -7,6 +7,8 @@ import importlib, pathlib, sys
 SRC = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(SRC))
 ref = importlib.import_module("lang.ar")
+import re
+OPTIONAL = set(re.findall(r'"([a-z0-9-]+)"', re.search(r"PROBLEMS = \{(.*?)\}", (SRC / "build.py").read_text(encoding="utf-8"), re.S).group(1)))
 ok = True
 for f in sorted((SRC / "lang").glob("*.py")):
     c = f.stem
@@ -16,6 +18,8 @@ for f in sorted((SRC / "lang").glob("*.py")):
     probs = []
     for name in ("UI", "F", "HOME", "PAGES", "JS"):
         a, b = set(getattr(ref, name)), set(getattr(m, name))
+        if name == "PAGES":  # problem pages are optional per language (build.py PROBLEMS)
+            a, b = a - OPTIONAL, b - OPTIONAL
         if a != b:
             probs.append(f"{name}: missing {sorted(a - b)} extra {sorted(b - a)}")
     for slug, val in ref.PAGES.items():
