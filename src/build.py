@@ -26,7 +26,7 @@ def langs_of(slug):
 
 # ---------------- settings ----------------
 BASE_URL = "https://converter.knoortools.com/"   # final address of the site, ending in /
-ADSENSE_CLIENT = ""                               # e.g. "ca-pub-1234567890123456"; empty = no ads
+ADSENSE_CLIENT = "ca-pub-3460159052728066"                               # e.g. "ca-pub-1234567890123456"; empty = no ads
 ADSENSE_SLOTS = {"top": "", "content": ""}        # ad unit slot ids from AdSense (optional)
 WHATSAPP = "https://wa.me/966510361730?text=Hello%20K.Noor%20Converter"
 MAIN_SITE = "https://knoortools.com/"

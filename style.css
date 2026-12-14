@@ -136,6 +136,7 @@ a{color:var(--lime)}
 .faq details[open] summary::after{content:"\2212"}
 .faq details p{margin-top:8px}
 .ad{min-height:100px;display:flex;justify-content:center}
+.ad:has(> ins[data-ad-status="unfilled"]){display:none}
 .doc{background:var(--ink2);border:1px solid var(--line);border-radius:var(--r);padding:24px 26px;line-height:1.7;font-size:15px;color:#d5d5de}
 .doc h1{font-size:28px;margin:0 0 14px;color:var(--text)}
 .doc h2{font-size:18px;margin:24px 0 6px;color:var(--text)}
