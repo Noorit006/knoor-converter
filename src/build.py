@@ -9,6 +9,7 @@ import importlib
 # languages, in the order they appear in the language menu (English first; page content for English is below)
 LANG_ORDER = ["en", "es", "pt", "fr", "de", "it", "id", "tr", "vi", "ru", "ja", "ar", "ur", "hi"]
 LANG_ORDER = [c for c in LANG_ORDER if (pathlib.Path(__file__).resolve().parent / "lang" / f"{c}.py").exists()]
+from notes import NOTES
 L = {c: importlib.import_module("lang." + c) for c in LANG_ORDER}
 UI = {c: L[c].UI for c in LANG_ORDER}
 
@@ -231,7 +232,7 @@ PAGES = [
      "Compress Video for WhatsApp - Send Big Videos Free",
      "Make a video small enough to send on WhatsApp, in good quality. Free, works on your phone, and the video is never uploaded.",
      "WhatsApp says your video is too big? Shrink it here in a few taps, then share it straight to your chat. The video stays on your phone.",
-     [("What is WhatsApp's video size limit?", "WhatsApp limits normal video messages to a few minutes and a size that depends on the app version. A 480p MP4 at Small file quality is usually well under the limit, even for longer clips."),
+     [("What is WhatsApp's video size limit?", "Normal video messages can be up to 100 MB on a fast connection and 64 MB on a slow one, according to WhatsApp's help pages. A 480p MP4 at Small file quality is usually well under the limit, even for longer clips."),
       ("Can I send it as a document instead?", "Yes. Sending as a document allows much bigger files, but the person has to download it. Compressing first is faster for both of you.")],
      {"quality": "small", "res": "480", "fast": "0", "how": "How to compress a video for WhatsApp"}),
     ("compress-video-for-email", "video", "mp4", "mp4", "Compress Video for Email",
@@ -352,7 +353,7 @@ PAGES = [
      "Compress Video for Discord - Fit the Upload Limit Free",
      "Make a video small enough to upload to Discord without Nitro. Free, private, and the video never leaves your device.",
      "Discord only lets free accounts upload small files. Shrink your clip here so it fits, then drop it straight into the chat.",
-     [("What is Discord's upload limit?", "Free accounts have a small limit (10 MB at the time of writing); Nitro allows much bigger files. Check the size shown after converting before you upload."),
+     [("What is Discord's upload limit?", "Free accounts have a small limit (20 MB at the time of writing, and 10 MB before that); Nitro allows much bigger files. Check the size shown after converting before you upload."),
       ("My clip is still too big for Discord.", "Choose 360p, or cut the clip to the part you want with the start and end times in More options. Shorter clips shrink the most.")],
      {"quality": "small", "res": "480", "fast": "0", "how": "How to compress a video for Discord"}),
     ("video-for-instagram", "video", "mp4", "mp4", "Convert Video for Instagram Reels",
@@ -386,6 +387,9 @@ GENERIC_FAQ = [
     ("Does it work on iPhone and Android?", "Yes. It works in Chrome, Safari, Edge and Firefox on phones, tablets and computers. You can also install it like an app."),
     ("Is there a file size limit?", "There is no fixed limit. Computers handle several gigabytes; on phones, files under about 1 GB work best."),
 ]
+
+# Pages with their own text in notes.py get only this one shared question.
+SHORT_FAQ = [GENERIC_FAQ[1]]
 
 KIND_OF = {k: "audio" for k in ["mp3", "wav", "m4a", "flac", "aac", "ogg", "opus", "wma"]}
 KIND_OF.update({"gif": "gif", "webp": "gif"})
@@ -557,6 +561,9 @@ def steps(src_name, dst, heading=None, lang="en"):
             + "".join("<li>" + st.format(src=e(src_name), dst=e(dname)) + "</li>" for st in t["steps"])
             + '</ol></section>')
 
+def notes_html(slug):
+    return "".join(f'<section class="content notes"><h2>{e(h)}</h2>{b}</section>' for h, b in NOTES.get(slug, []))
+
 def about_formats(src, dst, lang="en"):
     parts = []
     for k in (src, dst):
@@ -612,9 +619,9 @@ def build():
         attrs = "".join(f' data-preset-{k}="{e(v)}"' for k, v in preset.items())
         src_name = F[src][0] if src in F else ("audio" if src == "audio" else "video")
         drop_title = f"Drop your {e(src_name)} files here or <u>tap to choose</u>" if src in F else "Drop your files here or <u>tap to choose</u>"
-        items = faqs + GENERIC_FAQ
+        items = faqs + (SHORT_FAQ if slug in NOTES else GENERIC_FAQ)
         main = (app_block(h1, lead, drop_title=drop_title)
-                + ad("top") + steps(src_name, dst, how) + about_formats(src, dst) + ad("content")
+                + ad("top") + steps(src_name, dst, how) + notes_html(slug) + about_formats(src, dst) + ad("content")
                 + faq_html(items) + related(slug, src, dst))
         url = BASE_URL + slug + "/"
         urls.append(page(slug, title=title, desc=desc, main=main, app=True, body_attrs=attrs, alts=alts_for(slug, langs_of(slug)),
