@@ -211,3 +211,91 @@ NOTES = {
  ("Make a game clip look good",
   "<ul><li>Cut to the moment itself. Ten sharp seconds are better than a blurry minute.</li><li>Record at 1080p and shrink here. Recording at low quality and then compressing gives you both kinds of damage.</li><li>MP4 with H.264 plays inside the chat. MKV files from OBS only appear as a download.</li></ul>")],
 }
+
+# The same for translated pages: (language, page). {{home}} is that language's own home.
+NOTES_L = {
+("pt", "mp4-to-mp3"): [
+ ("Qual qualidade escolher?",
+  T(("Opção", "Taxa do MP3", "Uma hora", "Boa para"),
+    ("Alta", "192 kbps", "86 MB", "Música"),
+    ("Média", "128 kbps", "58 MB", "Aulas e podcasts"),
+    ("Arquivo pequeno", "96 kbps", "43 MB", "Voz, em celular com pouco espaço"))
+  + "<p>Um número maior não cria detalhe que o vídeo nunca teve. Os vídeos de celular costumam ter som de 96 a 192 kbps, então Alta já é suficiente.</p>"),
+ ("Quando o MP3 não é a melhor escolha",
+  "<p>O som dentro de um MP4 normalmente é AAC. Ao virar MP3, ele é comprimido pela segunda vez. Na voz ninguém percebe. Se você quer uma cópia exata, converta para <a href=\"{{home}}mp4-to-m4a/\">M4A</a> com o Modo rápido ligado: o som original passa para um arquivo novo sem mudar nada. Para editar, prefira <a href=\"{{home}}mp4-to-wav/\">WAV</a>.</p>"),
+ ("Só um trecho da aula",
+  "<p>De uma gravação de duas horas, você raramente precisa de tudo. Em Mais opções, escreva o início e o fim. Fica pronto antes, porque o resto é pulado.</p>"),
+ ("O MP3 ficou mudo?",
+  "<p>Muitas gravações de tela e vídeos em câmera lenta não têm som nenhum. Toque o vídeo original com o volume alto. Se ele também estiver mudo, não há som para tirar.</p>")],
+
+("pt", "mkv-to-mp3"): [
+ ("Um MKV pode ter vários idiomas",
+  "<p>Filmes e séries em MKV muitas vezes trazem duas ou três faixas de som, por exemplo português e inglês. O MP3 é feito com a primeira faixa do arquivo. Se sair o idioma errado, é porque ele vem primeiro. O programa gratuito VLC mostra todas as faixas no menu Áudio.</p>"),
+ ("Som de cinema vira estéreo comum?",
+  "<p>O som de um MKV costuma ser AC3 ou DTS, com seis canais. O MP3 trabalha com dois. As vozes e a música continuam lá, mas o efeito de som ao redor se perde. Guarde o MKV se você tem um home theater.</p>"),
+ ("Quanto espaço o MP3 ocupa",
+  T(("Duração", "Alta (192 kbps)", "Média (128 kbps)"),
+    ("Um show de 1 hora", "86 MB", "58 MB"),
+    ("Um filme de 2 horas", "173 MB", "115 MB"),
+    ("Uma música de 4 minutos", "6 MB", "4 MB"))
+  + "<p>O vídeo não entra nessa conta. Por isso um MKV de 4 GB pode virar um MP3 de cem megabytes.</p>"),
+ ("O arquivo é muito grande para o celular",
+  "<p>O navegador precisa abrir o MKV inteiro, mesmo para tirar só o som. Se um filme grande travar o celular, faça a conversão no computador. Se você quer ficar com a imagem também, use <a href=\"{{home}}mkv-to-mp4/\">MKV para MP4</a>.</p>")],
+
+("ru", "mp4-to-mp3"): [
+ ("Какое качество выбрать?",
+  T(("Вариант", "Битрейт MP3", "Один час", "Для чего"),
+    ("Высокое", "192 кбит/с", "86 МБ", "Музыка"),
+    ("Среднее", "128 кбит/с", "58 МБ", "Лекции, подкасты"),
+    ("Маленький файл", "96 кбит/с", "43 МБ", "Речь, если на телефоне мало места"))
+  + "<p>Большее число не добавит деталей, которых в видео не было. В роликах с телефона звук обычно от 96 до 192 кбит/с, поэтому высокого качества достаточно.</p>"),
+ ("Когда MP3 не лучший выбор",
+  "<p>Внутри MP4 звук чаще всего записан в AAC. При переводе в MP3 он сжимается второй раз. В речи это не слышно. Если нужна точная копия, выберите <a href=\"{{home}}mp4-to-m4a/\">M4A</a> и оставьте включённым «Быстрый режим»: исходный звук переносится в новый файл без изменений. Для монтажа лучше <a href=\"{{home}}mp4-to-wav/\">WAV</a>.</p>"),
+ ("Только нужный фрагмент",
+  "<p>Из двухчасовой лекции редко нужно всё. Откройте «Дополнительно» и укажите начало и конец. Так получится быстрее, потому что остальное пропускается.</p>"),
+ ("MP3 получился без звука?",
+  "<p>Во многих записях экрана и замедленных роликах звука нет совсем. Включите исходное видео погромче. Если и там тишина, извлекать нечего.</p>")],
+
+("ru", "flac-to-mp3"): [
+ ("Что меняется при переходе с FLAC на MP3",
+  "<p>FLAC хранит музыку без потерь, как на компакт-диске. MP3 убирает то, что ухо почти не замечает, и поэтому занимает в несколько раз меньше места. Вернуть убранное нельзя: если сделать из MP3 снова FLAC, файл вырастет, а звук лучше не станет.</p>"),
+ ("Сколько места вы сэкономите",
+  T(("Файл", "Песня, 4 минуты", "Альбом, 50 минут"),
+    ("FLAC, качество компакт-диска", "около 27 МБ", "около 340 МБ"),
+    ("MP3, высокое (192 кбит/с)", "6 МБ", "72 МБ"),
+    ("MP3, среднее (128 кбит/с)", "4 МБ", "48 МБ"))
+  + "<p>Размер FLAC зависит от музыки: тихая запись фортепиано меньше, плотный рок больше.</p>"),
+ ("Когда стоит конвертировать",
+  "<p>MP3 нужен для старой магнитолы, плеера на флешке или телефона, где мало места. Если устройство открывает FLAC и места хватает, оставьте всё как есть.</p>"),
+ ("Не удаляйте оригиналы",
+  "<p>Храните FLAC на компьютере или внешнем диске как архив, а MP3 берите с собой. Тогда позже можно сделать новые копии в любом формате без лишней потери качества.</p>")],
+
+("ur", "mkv-to-mp3"): [
+ ("ایک MKV میں کئی زبانیں ہو سکتی ہیں",
+  "<p>فلموں اور ڈراموں کی MKV فائل میں اکثر دو یا تین آوازیں ہوتی ہیں، مثلاً اردو اور انگریزی۔ MP3 فائل کی پہلی آواز سے بنتی ہے۔ اگر غلط زبان آئے تو اس کا مطلب ہے کہ فائل میں وہی پہلے ہے۔ مفت VLC پلیئر کے Audio مینو میں ساری آوازیں نظر آ جاتی ہیں۔</p>"),
+ ("MP3 کتنی جگہ لے گی",
+  T(("دورانیہ", "زیادہ (192 kbps)", "درمیانی (128 kbps)"),
+    ("4 منٹ کی نعت یا گانا", "6 MB", "4 MB"),
+    ("1 گھنٹے کا بیان", "86 MB", "58 MB"),
+    ("2 گھنٹے کی فلم", "173 MB", "115 MB"))
+  + "<p>بیان، درس یا انٹرویو کے لیے درمیانی کوالٹی کافی ہے۔ موسیقی کے لیے زیادہ چنیں۔</p>"),
+ ("صرف ایک حصہ چاہیے؟",
+  "<p>مزید آپشنز کھولیں اور شروع اور اختتام کا وقت لکھیں۔ صرف وہی حصہ نکلے گا اور کام بھی جلدی ختم ہو گا۔</p>"),
+ ("فون پر بڑی فائل رک جائے تو",
+  "<p>صرف آواز نکالنے کے لیے بھی براؤزر کو پوری MKV کھولنی پڑتی ہے۔ اگر بڑی فلم پر فون رک جائے تو یہی کام کمپیوٹر پر کریں۔ تصویر بھی چاہیے تو <a href=\"{{home}}mkv-to-mp4/\">MKV سے MP4</a> استعمال کریں۔</p>")],
+
+("ur", "resize-video"): [
+ ("کون سا سائز کہاں کام آتا ہے",
+  T(("ریزولوشن", "تصویر کا سائز", "کہاں استعمال کریں"),
+    ("4K", "<bdi dir=\"ltr\">3840 × 2160</bdi>", "بڑا ٹی وی، ایڈیٹنگ"),
+    ("1080p", "<bdi dir=\"ltr\">1920 × 1080</bdi>", "یوٹیوب، ٹی وی، لیپ ٹاپ"),
+    ("720p", "<bdi dir=\"ltr\">1280 × 720</bdi>", "واٹس ایپ، فون، ای میل"),
+    ("480p", "<bdi dir=\"ltr\">854 × 480</bdi>", "کمزور انٹرنیٹ، پرانا فون"))
+  + "<p>4K میں 1080p سے چار گنا زیادہ نقطے ہوتے ہیں۔ فون کی چھوٹی اسکرین پر یہ فرق مشکل سے نظر آتا ہے، لیکن فائل بہت بڑی ہو جاتی ہے۔</p>"),
+ ("ریزولوشن بدلیں یا کوالٹی؟",
+  "<p>ریزولوشن تصویر کی لمبائی چوڑائی ہے، اور کوالٹی یہ کہ تصویر کو کتنا دبایا جائے۔ اگر فائل چھوٹی کرنی ہے تو پہلے ریزولوشن ایک درجہ کم کریں اور کوالٹی درمیانی رکھیں۔ 1080p کو بہت زیادہ دبانے سے دھبے نظر آتے ہیں، جبکہ 720p صاف رہتی ہے۔</p>"),
+ ("تحریر والی ویڈیو میں احتیاط",
+  "<p>اگر ویڈیو میں چھوٹی لکھائی ہے، جیسے کمپیوٹر اسکرین کی ریکارڈنگ یا سبق کی سلائیڈ، تو 720p سے نیچے نہ جائیں، ورنہ لکھائی پڑھی نہیں جائے گی۔</p>"),
+ ("اصل فائل سنبھال کر رکھیں",
+  "<p>چھوٹی کی گئی ویڈیو کی تفصیل واپس نہیں آتی۔ پہلے نئی فائل چلا کر دیکھ لیں، پھر فیصلہ کریں کہ اصل رکھنی ہے یا نہیں۔ اگر کسی خاص حد تک فائل چھوٹی کرنی ہے تو <a href=\"{{home}}video-compressor/\">ویڈیو کمپریسر</a> بہتر ہے۔</p>")],
+}

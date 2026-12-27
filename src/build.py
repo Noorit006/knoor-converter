@@ -9,7 +9,7 @@ import importlib
 # languages, in the order they appear in the language menu (English first; page content for English is below)
 LANG_ORDER = ["en", "es", "pt", "fr", "de", "it", "id", "tr", "vi", "ru", "ja", "ar", "ur", "hi"]
 LANG_ORDER = [c for c in LANG_ORDER if (pathlib.Path(__file__).resolve().parent / "lang" / f"{c}.py").exists()]
-from notes import NOTES
+from notes import NOTES, NOTES_L
 L = {c: importlib.import_module("lang." + c) for c in LANG_ORDER}
 UI = {c: L[c].UI for c in LANG_ORDER}
 
@@ -561,8 +561,9 @@ def steps(src_name, dst, heading=None, lang="en"):
             + "".join("<li>" + st.format(src=e(src_name), dst=e(dname)) + "</li>" for st in t["steps"])
             + '</ol></section>')
 
-def notes_html(slug):
-    return "".join(f'<section class="content notes"><h2>{e(h)}</h2>{b}</section>' for h, b in NOTES.get(slug, []))
+def notes_html(slug, lang="en"):
+    notes = NOTES.get(slug, []) if lang == "en" else NOTES_L.get((lang, slug), [])
+    return "".join(f'<section class="content notes"><h2>{e(h)}</h2>{b}</section>' for h, b in notes)
 
 def about_formats(src, dst, lang="en"):
     parts = []
@@ -635,9 +636,9 @@ def build():
             t = UI[c]
             a_src = F[src][0] if src in F else (t["generic_audio"] if src == "audio" else t["generic_video"])
             a_drop = t["drop_src"].format(src=e(a_src)) if src in F else t["drop_any"]
-            a_items = a_faqs + L[c].GENERIC_FAQ
+            a_items = a_faqs + ([L[c].GENERIC_FAQ[1]] if (c, slug) in NOTES_L else L[c].GENERIC_FAQ)
             main = (app_block(a_h1, a_lead, drop_title=a_drop, lang=c)
-                    + ad("top") + steps(a_src, dst, a_how, c) + about_formats(src, dst, c) + ad("content")
+                    + ad("top") + steps(a_src, dst, a_how, c) + notes_html(slug, c) + about_formats(src, dst, c) + ad("content")
                     + faq_html(a_items, c) + related(slug, src, dst, lang=c))
             a_url = url_of(prefix(c) + slug)
             urls.append(page(prefix(c) + slug, title=a_title, desc=a_desc, main=main, app=True, body_attrs=attrs, lang=c,
