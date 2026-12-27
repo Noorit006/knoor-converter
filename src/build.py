@@ -553,6 +553,39 @@ def problems_block(lang):
     return ('<section class="content"><h2>' + UI[lang]["fix_problem"] + '</h2><div class="links">'
             + "".join(f'<a href="{{{{home}}}}{p[0]}/">{e(h1_of(p, lang))}</a>' for p in ps) + "</div></section>")
 
+# Guides on knoortools.com that exist in this language (written in site-repo/guides-src/langs.py).
+AUDIO_SRC = ("audio", "mp3", "wav", "m4a", "flac", "ogg", "aac", "opus", "wma", "amr")
+GUIDES = {
+    "ja": ("動画のガイド", [
+        ("usb-video-not-playing-on-tv", "USBメモリの動画がテレビで再生できないときの原因と直し方"),
+        ("video-formats-explained", "MP4、MKV、MOV、AVIの違いとは？動画形式をやさしく解説"),
+        ("video-file-size-calculator", "動画のファイルサイズを計算する方法：1分で何MBになる？"),
+    ]),
+    "id": ("Panduan video", [
+        ("send-large-video-on-whatsapp", "Cara mengirim video besar di WhatsApp tanpa pecah"),
+        ("usb-video-not-playing-on-tv", "Video dari flashdisk tidak bisa diputar di TV? Ini penyebab dan solusinya"),
+        ("video-formats-explained", "Perbedaan MP4, MKV, MOV dan AVI: mana yang sebaiknya dipakai?"),
+    ]),
+    "fr": ("Guides vidéo", [
+        ("send-large-video-on-whatsapp", "Comment envoyer une vidéo trop lourde sur WhatsApp"),
+        ("usb-video-not-playing-on-tv", "Votre télé ne lit pas la vidéo d'une clé USB ? Causes et solutions"),
+        ("video-formats-explained", "MP4, MKV, MOV ou AVI : quelle différence et lequel choisir ?"),
+    ]),
+    "hi": ("वीडियो गाइड", [
+        ("send-large-video-on-whatsapp", "व्हाट्सऐप पर बड़ा वीडियो कैसे भेजें"),
+        ("usb-video-not-playing-on-tv", "पेन ड्राइव का वीडियो टीवी पर क्यों नहीं चलता? कारण और हल"),
+        ("video-formats-explained", "MP4, MKV, MOV और AVI में क्या फ़र्क है? कौन सा चुनें"),
+    ]),
+}
+
+def guides_block(lang, src=None):
+    """Links to the video guides. Pages that start from a sound file do not get them."""
+    if lang not in GUIDES or src in AUDIO_SRC:
+        return ""
+    head, gs = GUIDES[lang]
+    return ('<section class="content"><h2>' + e(head) + '</h2><div class="links">'
+            + "".join(f'<a href="https://knoortools.com/guides/{lang}/{g}">{e(t)}</a>' for g, t in gs) + "</div></section>")
+
 def steps(src_name, dst, heading=None, lang="en"):
     t = UI[lang]
     dname = F[dst][0]
@@ -605,7 +638,7 @@ def build():
                 + '<section class="content"><h2>' + t["popular"] + '</h2><div class="links">'
                 + "".join(f'<a href="{{{{home}}}}{p[0]}/">{e(h1_of(p, c))}</a>' for p in PAGES[:16])
                 + f'<a href="{{{{home}}}}converters/"><b>{t["all_conv_link"]}</b></a></div></section>'
-                + problems_block(c)
+                + problems_block(c) + guides_block(c)
                 + '<section class="content cols3">' + "".join(f"<div><h3>{e(a)}</h3><p>{e(b)}</p></div>" for a, b in H["cols"]) + "</section>"
                 + ad("content") + faq_html(l_faq, c))
         urls.append(page(c, title=H["title"], desc=H["desc"], main=main, app=True, lang=c, alts=alts_for(""),
@@ -639,7 +672,7 @@ def build():
             a_items = a_faqs + ([L[c].GENERIC_FAQ[1]] if (c, slug) in NOTES_L else L[c].GENERIC_FAQ)
             main = (app_block(a_h1, a_lead, drop_title=a_drop, lang=c)
                     + ad("top") + steps(a_src, dst, a_how, c) + notes_html(slug, c) + about_formats(src, dst, c) + ad("content")
-                    + faq_html(a_items, c) + related(slug, src, dst, lang=c))
+                    + faq_html(a_items, c) + guides_block(c, src) + related(slug, src, dst, lang=c))
             a_url = url_of(prefix(c) + slug)
             urls.append(page(prefix(c) + slug, title=a_title, desc=a_desc, main=main, app=True, body_attrs=attrs, lang=c,
                              alts=alts_for(slug, langs_of(slug)),
